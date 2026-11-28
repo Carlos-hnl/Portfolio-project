@@ -44,6 +44,9 @@ const linkWhatsApp = (mensagem = "") =>
 const linkEmail = (assunto, mensagem) =>
   `mailto:${SITE.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(mensagem)}`;
 
+// Ícone de marca (arquivo em assets/icones), herda a cor do texto
+const icone = (nome) => `<span class="icone icone-${nome}" aria-hidden="true"></span>`;
+
 // "5521988300006" -> "(21) 98830-0006"
 function telefoneLegivel(numero = "") {
   const n = numero.replace(/^55/, "");
@@ -135,8 +138,8 @@ function montarRodape() {
     <span>© ${new Date().getFullYear()} ${esc(SITE.nome)}. Todas as obras protegidas por direitos autorais.</span>
     <span class="rodape-contato">
       <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
-      ${SITE.instagram ? `<a href="https://instagram.com/${esc(SITE.instagram)}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a>` : ""}
-      ${SITE.whatsapp ? `<a href="${linkWhatsApp()}" target="_blank" rel="noopener">WhatsApp ${telefoneLegivel(SITE.whatsapp)}</a>` : ""}
+      ${SITE.instagram ? `<a href="https://instagram.com/${esc(SITE.instagram)}" target="_blank" rel="noopener">${icone("instagram")}@${esc(SITE.instagram)}</a>` : ""}
+      ${SITE.whatsapp ? `<a href="${linkWhatsApp()}" target="_blank" rel="noopener">${icone("whatsapp")}${telefoneLegivel(SITE.whatsapp)}</a>` : ""}
     </span>
     <a href="#conteudo">Voltar ao topo ↑</a>`;
 }
@@ -151,11 +154,11 @@ function preencherContatos() {
   });
 
   const redes = [];
-  if (SITE.instagram) redes.push([`@${SITE.instagram}`, `https://instagram.com/${SITE.instagram}`]);
-  if (SITE.whatsapp) redes.push([`WhatsApp ${telefoneLegivel(SITE.whatsapp)}`, linkWhatsApp()]);
+  if (SITE.instagram) redes.push([`${icone("instagram")}@${esc(SITE.instagram)}`, `https://instagram.com/${SITE.instagram}`, "Instagram"]);
+  if (SITE.whatsapp) redes.push([`${icone("whatsapp")}${telefoneLegivel(SITE.whatsapp)}`, linkWhatsApp(), "WhatsApp"]);
   $$("[data-redes]").forEach((ul) => {
     ul.innerHTML = redes
-      .map(([nome, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${nome} ↗</a></li>`)
+      .map(([nome, url, rede]) => `<li><a href="${url}" target="_blank" rel="noopener" aria-label="${rede}: ${esc(nome.replace(/<[^>]+>/g, ""))}">${nome}</a></li>`)
       .join("");
   });
 
