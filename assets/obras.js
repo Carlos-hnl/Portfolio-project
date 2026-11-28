@@ -202,7 +202,7 @@ const OBRAS = [
     dimensoes: "40 x 30 cm",
     descricao: "",
     alt: "Beco estreito entre paredes de madeira, com figuras encostadas e sentadas nas laterais e um rosto careca em primeiro plano.",
-    venda: { original: { status: "disponivel", preco: "R$ 350", observacao: "Frete a combinar." }, prints: false },
+    venda: { original: { status: "disponivel", preco: "R$ 400", observacao: "Frete a combinar." }, prints: false },
   },
   {
     id: "faminto",
