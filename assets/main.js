@@ -70,6 +70,13 @@ const originalAVenda = (obra) => ["disponivel", "reservado"].includes(statusOrig
 const temPrint = (obra) => Boolean(obra.venda && obra.venda.prints);
 const precoOriginal = (obra) => original(obra).preco || "Sob consulta";
 
+// Livros
+const linkLivro = (livro) => `livro.html?id=${encodeURIComponent(livro.id)}`;
+const vendaLivro = (livro) => livro.venda || {};
+const livroAVenda = (livro) => vendaLivro(livro).status === "disponivel";
+const precoLivro = (livro) => vendaLivro(livro).preco || "Sob consulta";
+const capaLivro = (livro) => livro.capa || (livro.ilustracoes && livro.ilustracoes[0] && livro.ilustracoes[0].id) || "";
+
 // Valores em reais -> "R$ 30"
 const reais = (n) => `R$ ${Number(n).toLocaleString("pt-BR")}`;
 const freteTexto = () => (PRINTS.frete ? `Frete fixo: ${reais(PRINTS.frete)} para qualquer tamanho.` : "");
@@ -87,6 +94,7 @@ function precoPrintInicial() {
 function montarTopo() {
   const links = [
     ["Obras", "./#obras", "inicio-obras"],
+    ["Livros", "livros.html", "livros"],
     ["À venda", "venda.html", "venda"],
     ["Esboços", "esbocos.html", "esbocos"],
     ["Sobre", "sobre.html", "sobre"],
@@ -100,7 +108,10 @@ function montarTopo() {
     <button class="menu-botao" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" class="menu">
       ${links
-        .map(([nome, href, chave]) => `<a href="${href}"${chave === ESTA_PAGINA ? ' aria-current="page"' : ""}>${nome}</a>`)
+        .map(([nome, href, chave]) => {
+          const atual = chave === ESTA_PAGINA || (chave === "livros" && ESTA_PAGINA === "livro");
+          return `<a href="${href}"${atual ? ' aria-current="page"' : ""}>${nome}</a>`;
+        })
         .join("")}
     </nav>`;
 
@@ -176,25 +187,55 @@ function iniciarZoom() {
   if (!zoom) return () => {};
   const img = $("img", zoom);
   const legenda = $(".zoom-legenda", zoom);
+  const setaAnterior = $(".zoom-anterior", zoom);
+  const setaProxima = $(".zoom-proxima", zoom);
   let origem = null;
+  let lista = null;
+  let indice = 0;
 
+  const mostrar = (item) => {
+    img.src = caminhoImagem(item.id, 1600);
+    img.alt = item.alt || "";
+    legenda.innerHTML = item.legenda || "";
+  };
+  const navegar = (passo) => {
+    if (!lista || lista.length < 2) return;
+    indice = (indice + passo + lista.length) % lista.length;
+    mostrar(lista[indice]);
+  };
   const fechar = () => {
     zoom.hidden = true;
     document.body.style.overflow = "";
     if (origem) origem.focus();
   };
+
   zoom.addEventListener("click", (e) => {
+    if (e.target.closest(".zoom-seta")) return;
     if (e.target.tagName !== "A") fechar();
   });
+  if (setaAnterior) setaAnterior.addEventListener("click", () => navegar(-1));
+  if (setaProxima) setaProxima.addEventListener("click", () => navegar(1));
   document.addEventListener("keydown", (e) => {
-    if (!zoom.hidden && e.key === "Escape") fechar();
+    if (zoom.hidden) return;
+    if (e.key === "Escape") fechar();
+    if (e.key === "ArrowLeft") navegar(-1);
+    if (e.key === "ArrowRight") navegar(1);
   });
 
-  return function abrir(id, alt, legendaHTML = "", botaoOrigem = null) {
-    origem = botaoOrigem;
-    img.src = caminhoImagem(id, 1600);
-    img.alt = alt;
-    legenda.innerHTML = legendaHTML;
+  // abrir(id, alt, legenda, botão de origem)  ou  abrir(lista, índice, botão de origem)
+  return function abrir(a, b, c, d) {
+    if (Array.isArray(a)) {
+      lista = a;
+      indice = b || 0;
+      origem = c || null;
+    } else {
+      lista = null;
+      origem = d || null;
+    }
+    mostrar(lista ? lista[indice] : { id: a, alt: b, legenda: c });
+    const temSetas = Boolean(lista && lista.length > 1);
+    if (setaAnterior) setaAnterior.hidden = !temSetas;
+    if (setaProxima) setaProxima.hidden = !temSetas;
     zoom.hidden = false;
     document.body.style.overflow = "hidden";
     $(".zoom-fechar", zoom).focus();
@@ -261,6 +302,14 @@ function paginaInicio() {
   ).join("");
 
   iniciarFiltros($("#filtros"), () => $$("#galeria .cartao"), "grupos");
+
+  // Livros (só aparece quando houver algum cadastrado)
+  if (typeof LIVROS !== "undefined" && LIVROS.length) {
+    $("#livros-inicio").hidden = false;
+    $("#tira-livros").innerHTML = LIVROS.slice(0, 4)
+      .map((l) => `<a class="tira-item" href="${linkLivro(l)}">${imgHTML(capaLivro(l), `Capa de ${l.titulo}`, { sizes: "(max-width: 700px) 45vw, 22vw" })}<span>${esc(l.titulo)}</span></a>`)
+      .join("");
+  }
 
   // Resumo do "Sobre"
   $("#sobre-titulo").textContent = SOBRE.titulo;
@@ -456,7 +505,24 @@ function paginaObra() {
 function paginaVenda() {
   const itens = OBRAS.filter((o) => originalAVenda(o) || temPrint(o));
 
-  $("#catalogo").innerHTML = itens
+  const livros = (typeof LIVROS !== "undefined" ? LIVROS : []).filter(livroAVenda);
+  if (!livros.length) $('[data-filtro="livro"]').remove();
+
+  const cartoesLivros = livros.map((livro) => {
+    const detalhes = [livro.trabalho, livro.autor && `texto de ${livro.autor}`].filter(Boolean).join(" · ");
+    return `
+      <a class="item-venda revelar" href="${linkLivro(livro)}" data-tipos="livro">
+        <div class="moldura">${imgHTML(capaLivro(livro), `Capa de ${livro.titulo}`, { sizes: "(max-width: 700px) 90vw, 30vw" })}</div>
+        <div class="item-corpo">
+          <h3>${esc(livro.titulo)}</h3>
+          ${detalhes ? `<p class="item-detalhes">${esc(detalhes)}</p>` : ""}
+          <ul class="precos"><li><span>Livro</span><strong>${esc(precoLivro(livro))}</strong></li></ul>
+          <span class="item-link">Ver o livro e comprar →</span>
+        </div>
+      </a>`;
+  });
+
+  $("#catalogo").innerHTML = cartoesLivros.join("") + itens
     .map((obra) => {
       const tipos = [originalAVenda(obra) && "original", temPrint(obra) && "print"].filter(Boolean);
       const detalhes = [obra.tecnica, obra.dimensoes].filter(Boolean).join(" · ");
@@ -485,7 +551,7 @@ function paginaVenda() {
 
   const atualizarContagem = () => {
     const visiveis = $$("#catalogo .item-venda").filter((i) => !i.hidden).length;
-    $("#contagem").textContent = `${visiveis} ${visiveis === 1 ? "obra" : "obras"}`;
+    $("#contagem").textContent = `${visiveis} ${visiveis === 1 ? "item" : "itens"}`;
     $("#vazio").hidden = visiveis > 0;
   };
   iniciarFiltros($(".filtros"), () => $$("#catalogo .item-venda"), "tipos", atualizarContagem);
@@ -576,6 +642,142 @@ function paginaSobre() {
   }
 }
 
+// =============== Livros ===============
+
+function botoesOrcamentoLivro(livro) {
+  const ref = livro ? ` (vi o livro "${livro.titulo}")` : "";
+  return botoesPedido(
+    "Orçamento: ilustração de livro",
+    `Olá! Vi seu portfólio de livros${ref} e gostaria de um orçamento para ilustração. O projeto é: `
+  );
+}
+
+function paginaLivros() {
+  $("#botao-orcamento").innerHTML = botoesOrcamentoLivro();
+  if (!LIVROS.length) {
+    $("#vazio").hidden = false;
+    return;
+  }
+  $("#livros").innerHTML = LIVROS.map((livro) => {
+    const detalhes = [livro.trabalho, livro.ano].filter(Boolean).join(" · ");
+    const n = (livro.ilustracoes || []).length;
+    return `
+    <a class="livro-cartao revelar" href="${linkLivro(livro)}">
+      <div class="moldura livro-moldura">
+        ${imgHTML(capaLivro(livro), `Capa de ${livro.titulo}`, { sizes: "(max-width: 700px) 90vw, 30vw" })}
+        ${livroAVenda(livro) ? '<span class="selo">À venda</span>' : ""}
+      </div>
+      <div class="item-corpo">
+        <p class="rotulo">${esc(livro.tipo || "Livro")}</p>
+        <h3>${esc(livro.titulo)}</h3>
+        ${detalhes ? `<p class="item-detalhes">${esc(detalhes)}</p>` : ""}
+        <span class="item-link">${n ? `Ver ${n} ${n === 1 ? "ilustração" : "ilustrações"} →` : "Ver o livro →"}</span>
+      </div>
+    </a>`;
+  }).join("");
+}
+
+function blocoVendaLivro(livro) {
+  const v = vendaLivro(livro);
+  if (!v.status) return "";
+  if (v.status === "esgotado") {
+    return `<div class="compra"><div class="compra-cabeca"><h2 class="bloco-titulo">Comprar</h2>
+      <span class="status status-vendido">Esgotado</span></div>
+      <p class="nota">Este livro está esgotado no momento.</p></div>`;
+  }
+  const acao = v.link
+    ? `<div class="pedido-botoes"><a class="botao" href="${esc(v.link)}" target="_blank" rel="noopener">Comprar na loja ↗</a></div>`
+    : botoesPedido(
+        `Livro: ${livro.titulo}`,
+        `Olá! Quero comprar o livro "${livro.titulo}"${v.preco ? ` (${v.preco})` : ""}. Como faço o pagamento e qual o frete?`
+      );
+  return `
+    <div class="compra">
+      <div class="compra-cabeca">
+        <h2 class="bloco-titulo">Comprar</h2>
+        <span class="status status-disponivel">Disponível</span>
+      </div>
+      <p class="preco">${esc(precoLivro(livro))}</p>
+      ${v.observacao ? `<p class="nota">${esc(v.observacao)}</p>` : ""}
+      ${acao}
+    </div>`;
+}
+
+function paginaLivro() {
+  const id = new URLSearchParams(location.search).get("id");
+  const livro = LIVROS.find((l) => l.id === id);
+  $("#botao-orcamento").innerHTML = botoesOrcamentoLivro(livro);
+
+  if (!livro) {
+    $$(".pagina-obra > :not(#nao-encontrada)").forEach((el) => (el.hidden = true));
+    $("#nao-encontrada").hidden = false;
+    document.title = `Livro não encontrado | ${SITE.nome}`;
+    return;
+  }
+
+  document.title = `${livro.titulo} | ${SITE.nome}`;
+  $('meta[property="og:title"]').content = document.title;
+  $('meta[name="description"]').content = livro.descricao || `${livro.trabalho || "Ilustrações"} de ${SITE.nome} para ${livro.titulo}.`;
+
+  const capa = capaLivro(livro);
+  const botaoCapa = $("#livro-capa");
+  botaoCapa.innerHTML = capa ? imgHTML(capa, `Capa de ${livro.titulo}`, { sizes: "(max-width: 900px) 92vw, 45vw", lazy: false }) : "";
+
+  $("#livro-tipo").textContent = livro.tipo || "Livro";
+  $("#livro-titulo").textContent = livro.titulo;
+  if (livro.descricao) $("#livro-descricao").textContent = livro.descricao;
+  else $("#livro-descricao").remove();
+
+  const ficha = [
+    ["Trabalho", livro.trabalho],
+    ["Autor(a)", livro.autor],
+    ["Editora", livro.editora],
+    ["Ano", livro.ano],
+    ["Páginas", livro.paginas],
+  ].filter(([, v]) => v);
+  $("#livro-ficha").innerHTML = ficha.map(([r, v]) => `<div><dt>${r}</dt><dd>${esc(v)}</dd></div>`).join("");
+  $("#livro-venda").innerHTML = blocoVendaLivro(livro);
+
+  // Galeria: capa + ilustrações, navegável no zoom
+  const ilustracoes = livro.ilustracoes || [];
+  const sequencia = [
+    ...(capa ? [{ id: capa, alt: `Capa de ${livro.titulo}`, legenda: `<strong>${esc(livro.titulo)}</strong><br>Capa` }] : []),
+    ...ilustracoes.map((il, i) => ({
+      id: il.id,
+      alt: il.legenda || `Ilustração ${i + 1} de ${livro.titulo}`,
+      legenda: `<strong>${esc(livro.titulo)}</strong><br>${esc(il.legenda || `Ilustração ${i + 1}`)} · ${i + 1} de ${ilustracoes.length}`,
+    })),
+  ];
+  const abrirZoom = iniciarZoom();
+  if (capa) botaoCapa.addEventListener("click", () => abrirZoom(sequencia, 0, botaoCapa));
+
+  if (ilustracoes.length) {
+    $("#galeria-livro").hidden = false;
+    $("#contagem-ilustracoes").textContent = `${ilustracoes.length} ${ilustracoes.length === 1 ? "ilustração" : "ilustrações"}`;
+    $("#ilustracoes").innerHTML = ilustracoes
+      .map((il, i) => `
+        <button class="cartao esboco revelar" data-indice="${i}">
+          <div class="moldura">${imgHTML(il.id, il.legenda || `Ilustração ${i + 1} de ${livro.titulo}`)}</div>
+          ${il.legenda ? `<div class="cartao-legenda"><span class="cartao-serie">${esc(il.legenda)}</span></div>` : ""}
+        </button>`)
+      .join("");
+    $$("#ilustracoes .esboco").forEach((botao) =>
+      botao.addEventListener("click", () => abrirZoom(sequencia, Number(botao.dataset.indice) + (capa ? 1 : 0), botao))
+    );
+  }
+
+  const compartilhar = $("#compartilhar");
+  compartilhar.addEventListener("click", async () => {
+    if (navigator.share) {
+      try { await navigator.share({ title: document.title, url: location.href }); } catch { /* cancelado */ }
+    } else {
+      await navigator.clipboard.writeText(location.href);
+      compartilhar.textContent = "Link copiado ✓";
+      setTimeout(() => (compartilhar.textContent = "Compartilhar"), 2000);
+    }
+  });
+}
+
 // =============== Início ===============
 
 montarTopo();
@@ -587,6 +789,8 @@ preencherContatos();
   obra: paginaObra,
   venda: paginaVenda,
   esbocos: paginaEsbocos,
+  livros: paginaLivros,
+  livro: paginaLivro,
   sobre: paginaSobre,
 }[ESTA_PAGINA] || (() => {}))();
 

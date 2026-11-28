@@ -1177,6 +1177,103 @@ h2 em {
   cursor: zoom-in;
 }
 
+/* ---------- Livros ---------- */
+.livros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 56px 32px;
+}
+
+.livro-cartao {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+
+.livro-moldura {
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+
+.livro-moldura img {
+  width: auto;
+  max-height: 100%;
+  object-fit: contain;
+  box-shadow: 0 24px 40px -18px rgba(0, 0, 0, 0.95);
+}
+
+.livro-cartao:hover .moldura img {
+  transform: scale(1.03);
+  opacity: 1;
+}
+
+.livro-cartao .rotulo {
+  margin-bottom: 6px;
+}
+
+.livro-cartao h3 {
+  font-family: var(--serifa);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.livro-cartao .item-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.livro-cartao:hover .item-link {
+  color: var(--texto);
+}
+
+.livro .livro-capa img {
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.95);
+}
+
+.livro-galeria,
+.pagina-obra .encomenda {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Setas do zoom (galeria dos livros) */
+.zoom-seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  font-size: 56px;
+  line-height: 1;
+  padding: 16px;
+  color: var(--texto-2);
+  cursor: pointer;
+}
+
+.zoom-seta:hover {
+  color: var(--texto);
+}
+
+.zoom-anterior {
+  left: 8px;
+}
+
+.zoom-proxima {
+  right: 8px;
+}
+
+@media (max-width: 700px) {
+  .zoom-seta {
+    top: auto;
+    bottom: 12px;
+    transform: none;
+    font-size: 44px;
+  }
+}
+
 /* ---------- Página Sobre ---------- */
 .sobre-pagina {
   align-items: start;
@@ -1338,16 +1435,11 @@ h2 em {
   }
 }
 
-/* ---------- Celular ---------- */
-@media (max-width: 700px) {
-  :root {
-    --topo: 64px;
-  }
-
+/* ---------- Menu recolhido (tablet e celular) ---------- */
+@media (max-width: 960px) {
   .menu-botao {
     display: block;
   }
-
   .menu {
     position: fixed;
     top: var(--topo);
@@ -1363,22 +1455,31 @@ h2 em {
     visibility: hidden;
     transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
   }
-
   .menu.aberto {
     transform: none;
     opacity: 1;
     visibility: visible;
   }
-
   .menu a {
     padding: 16px 0;
     font-size: 14px;
     border-bottom: 1px solid var(--linha);
   }
-
   .menu a::after {
     display: none;
   }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 700px) {
+  :root {
+    --topo: 64px;
+  }
+
+
+
+
+
 
   .passos {
     grid-template-columns: 1fr;

@@ -295,6 +295,43 @@ const OBRAS = [
   },
 ];
 
+/* ---------------- Livros ----------------
+
+  Livros que você ilustrou. Cada um ganha uma página própria (livro.html?id=...)
+  com capa, ficha, galeria de ilustrações e, se quiser, venda.
+
+  As imagens vão em img/originais/ como as obras. Dica de nomes:
+    capa:          nome-do-livro-capa.jpg
+    ilustrações:   nome-do-livro-01.jpg, nome-do-livro-02.jpg, ...
+
+  Modelo para copiar:
+  {
+    id: "nome-do-livro",
+    titulo: "Título do Livro",
+    trabalho: "Ilustrações",         // ex.: "Ilustrações", "Capa", "Capa e ilustrações"
+    tipo: "Livro infantil",          // ex.: "Livro infantil", "Romance", "Poesia"
+    autor: "Nome do autor",
+    editora: "Nome da editora",      // ou "Independente"
+    ano: "2025",
+    paginas: "32",
+    descricao: "Sobre o livro e sobre o seu trabalho nele.",
+    capa: "nome-do-livro-capa",      // id da imagem da capa
+    ilustracoes: [                   // ids das imagens; legenda é opcional
+      { id: "nome-do-livro-01", legenda: "Página dupla de abertura" },
+      { id: "nome-do-livro-02", legenda: "" },
+    ],
+    venda: {
+      status: "disponivel",          // "disponivel", "esgotado" ou "" (não está à venda)
+      preco: "R$ 45",                // ou "" para "Sob consulta"
+      link: "",                      // link de uma loja (editora, Amazon...). Vazio = pedido por WhatsApp/e-mail
+      observacao: "Exemplar autografado.",
+    },
+  },
+*/
+
+const LIVROS = [
+];
+
 /* ---------------- Esboços ----------------
 
   Estudos, rascunhos e processo. As imagens também vão em img/originais.

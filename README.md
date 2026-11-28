@@ -10,7 +10,9 @@ Online: https://carlos-hnl.github.io/Portfolio-project/
 |---|---|
 | `index.html` | Início: destaque, galeria com filtros, resumo do Sobre e contato |
 | `obra.html?id=...` | Página de cada obra: ficha técnica, compra do original e do print |
-| `venda.html` | À venda: originais, telas e prints, com filtros |
+| `livros.html` | Livros ilustrados: lista e chamada para orçamentos de ilustração |
+| `livro.html?id=...` | Página de cada livro: capa, ficha, galeria de ilustrações e compra |
+| `venda.html` | À venda: originais, telas, prints e livros, com filtros |
 | `esbocos.html` | Esboços e processo |
 | `sobre.html` | Biografia, trajetória (exposições, formação, publicações) e perguntas frequentes |
 
@@ -84,6 +86,16 @@ Ficam no bloco `PRINTS` no início de `assets/obras.js` e valem para todas as ob
 ```
 
 Com o campo `obra` preenchido, o esboço também aparece na página da obra relacionada.
+
+## Adicionar um livro
+
+1. Envie a capa e as ilustrações para `img/originais`, com nomes que comecem pelo livro, por exemplo `menino-voa-capa.jpg`, `menino-voa-01.jpg`, `menino-voa-02.jpg`...
+2. Em `assets/obras.js`, dentro de `const LIVROS = [ ]`, copie o modelo que está logo acima da lista e preencha:
+   - `capa`: o id da imagem da capa (`"menino-voa-capa"`);
+   - `ilustracoes`: uma linha por imagem, `{ id: "menino-voa-01", legenda: "" }`, na ordem em que devem aparecer;
+   - `venda`: `status: "disponivel"` com `preco`; se o livro for vendido numa loja (editora, Amazon), coloque o endereço em `link` e o botão vira "Comprar na loja". Sem `link`, o pedido chega por WhatsApp ou e-mail.
+
+O livro aparece em **Livros**, ganha página própria (`livro.html?id=menino-voa`) e, se estiver à venda, entra em **À venda** no filtro Livros. A página do livro é um bom link para mandar a editoras e autores como portfólio.
 
 ## Editar a página Sobre
 
