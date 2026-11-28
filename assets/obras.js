@@ -435,7 +435,7 @@ const SOBRE = {
     },
     {
       pergunta: "Aceita encomendas e trabalhos de ilustração?",
-      resposta: "Sim: retratos, ilustrações, capas e livros ilustrados. Conte o que você imagina pelo WhatsApp ou e-mail e eu respondo com uma proposta de prazo e valor.",
+      resposta: "Sim: retratos, ilustrações, capas de álbuns, capas de livros e livros ilustrados. Conte o que você imagina pelo WhatsApp ou e-mail e eu respondo com uma proposta de prazo e valor.",
     },
     {
       pergunta: "Posso usar as imagens do site?",
