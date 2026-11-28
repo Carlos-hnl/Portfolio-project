@@ -154,7 +154,7 @@ const OBRAS = [
     dimensoes: "55 x 45 cm",
     descricao: "",
     alt: "Menino de camiseta azul correndo de costas por um gramado verde, com os braços abertos segurando duas folhas secas, sob a sombra de uma árvore.",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "disponivel", preco: "" }, prints: false },
   },
   {
     id: "presa",
@@ -190,7 +190,7 @@ const OBRAS = [
     dimensoes: "50 x 50 cm",
     descricao: "",
     alt: "Cama vista de cima, em tons de ocre e marrom, sobre um fundo verde-amarelado, com uma pequena figura agarrada à lateral.",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "disponivel", preco: "" }, prints: false },
   },
   {
     id: "sombras-no-centro",
@@ -202,7 +202,7 @@ const OBRAS = [
     dimensoes: "40 x 30 cm",
     descricao: "",
     alt: "Beco estreito entre paredes de madeira, com figuras encostadas e sentadas nas laterais e um rosto careca em primeiro plano.",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "disponivel", preco: "" }, prints: false },
   },
   {
     id: "faminto",
