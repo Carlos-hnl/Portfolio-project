@@ -294,7 +294,13 @@ function paginaInicio() {
         .join("")
     : "";
 
-  $("#galeria").innerHTML = OBRAS.map(
+  // Mais recentes primeiro; no mesmo ano, mantém a ordem de obras.js; sem ano vai para o fim
+  const anoDe = (o) => parseInt(o.ano, 10) || 0;
+  const porAno = OBRAS.map((o, i) => [o, i])
+    .sort(([a, ia], [b, ib]) => anoDe(b) - anoDe(a) || ia - ib)
+    .map(([o]) => o);
+
+  $("#galeria").innerHTML = porAno.map(
     (obra) => `
     <a class="cartao revelar" href="${linkObra(obra)}" data-grupos="${grupos(obra)}">
       <div class="moldura">
