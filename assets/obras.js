@@ -22,8 +22,8 @@ const SITE = {
   // Enquanto algum destes estiver vazio, os prints continuam com os botões de WhatsApp/e-mail.
   formulario: "",                   // chave de acesso do Web3Forms (web3forms.com), que envia os pedidos para o seu e-mail
   pix: {
-    chave: "",                      // sua chave Pix (de preferência a chave aleatória)
-    nome: "",                       // nome do recebedor, como no banco (até 25 letras, sem acento)
+    chave: "carloshnl.art@gmail.com", // sua chave Pix
+    nome: "Carlos H Nascimento",    // nome do recebedor, como no banco (até 25 letras, sem acento)
     cidade: "",                     // cidade do recebedor (até 15 letras)
   },
 };
