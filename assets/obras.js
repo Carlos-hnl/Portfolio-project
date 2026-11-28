@@ -170,7 +170,7 @@ const OBRAS = [
     titulo: "Presa",
     serie: "",
     categoria: "pintura",
-    ano: "2025",
+    ano: "2026",
     tecnica: "Giz pastel oleoso e tinta óleo sobre papel",
     dimensoes: "A5",
     descricao: "",
