@@ -70,12 +70,16 @@ const originalAVenda = (obra) => ["disponivel", "reservado"].includes(statusOrig
 const temPrint = (obra) => Boolean(obra.venda && obra.venda.prints);
 const precoOriginal = (obra) => original(obra).preco || "Sob consulta";
 
-// Preço que aparece no catálogo: o valor único, ou "a partir de" se variar por tamanho
+// Valores em reais -> "R$ 30"
+const reais = (n) => `R$ ${Number(n).toLocaleString("pt-BR")}`;
+const freteTexto = () => (PRINTS.frete ? `Frete fixo: ${reais(PRINTS.frete)} para qualquer tamanho.` : "");
+
+// Preço que aparece no catálogo: o valor único, ou "a partir de" o menor
 function precoPrintInicial() {
-  const precos = [...new Set(PRINTS.tamanhos.map((t) => t.preco))];
-  if (!precos.length) return "";
-  if (precos.length === 1 || !/\d/.test(precos[0])) return precos[0];
-  return `a partir de ${precos[0]}`;
+  const valores = PRINTS.tamanhos.map((t) => t.valor).filter((v) => v > 0);
+  if (!valores.length) return "Sob consulta";
+  const menor = Math.min(...valores);
+  return new Set(valores).size === 1 ? reais(menor) : `a partir de ${reais(menor)}`;
 }
 
 // =============== Partes comuns ===============
@@ -146,6 +150,7 @@ function preencherContatos() {
 
   $$("[data-papel]").forEach((el) => (el.textContent = PRINTS.papel.toLowerCase()));
   $$("[data-observacao]").forEach((el) => (el.textContent = PRINTS.observacao.toLowerCase()));
+  $$("[data-frete]").forEach((el) => (el.textContent = freteTexto()));
 }
 
 // Elementos com a classe .revelar aparecem suavemente ao entrar na tela
@@ -310,12 +315,12 @@ function blocoVenda(obra) {
             <label>
               <input type="radio" name="tamanho" value="${i}" ${i === 0 ? "checked" : ""}>
               <span><strong>${esc(t.nome)}</strong> ${esc(t.medida)}</span>
-              <em>${esc(t.preco)}</em>
+              <em>${t.valor ? reais(t.valor) : "Sob consulta"}</em>
             </label>`
             )
             .join("")}
         </fieldset>
-        ${PRINTS.frete ? `<p class="nota nota-frete">${esc(PRINTS.frete)}</p>` : ""}
+        ${PRINTS.frete ? `<p class="nota nota-frete">+ ${esc(freteTexto())}</p>` : ""}
         <div id="pedir-print"></div>
       </div>`);
   }
@@ -378,7 +383,9 @@ function paginaObra() {
   if (pedirPrint) {
     const atualizar = () => {
       const t = PRINTS.tamanhos[Number($('input[name="tamanho"]:checked').value)];
-      const valor = /\d/.test(t.preco) ? ` por ${t.preco}${PRINTS.frete ? " com frete" : ""}` : "";
+      const valor = t.valor
+        ? ` por ${reais(t.valor)}${PRINTS.frete ? ` + ${reais(PRINTS.frete)} de frete (total ${reais(t.valor + PRINTS.frete)})` : ""}`
+        : "";
       const msg = `Olá! Quero o print de "${obra.titulo}" no tamanho ${t.nome} (${t.medida})${valor}. Como faço o pagamento?`;
       pedirPrint.innerHTML = botoesPedido(`Print: ${obra.titulo} (${t.nome})`, msg);
     };
@@ -457,7 +464,10 @@ function paginaVenda() {
         const status = statusOriginal(obra);
         linhas.push(`<li><span>Original</span><strong>${status === "reservado" ? "Reservado" : esc(precoOriginal(obra))}</strong></li>`);
       }
-      if (temPrint(obra)) linhas.push(`<li><span>Print${PRINTS.frete ? " (com frete)" : ""}</span><strong>${esc(precoPrintInicial())}</strong></li>`);
+      if (temPrint(obra)) {
+        linhas.push(`<li><span>Print</span><strong>${esc(precoPrintInicial())}</strong></li>`);
+        if (PRINTS.frete) linhas.push(`<li class="linha-frete"><span>Frete</span><span>+ ${reais(PRINTS.frete)}</span></li>`);
+      }
 
       return `
       <a class="item-venda revelar" href="${linkObra(obra)}" data-tipos="${tipos.join(" ")}">

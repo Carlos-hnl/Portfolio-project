@@ -1035,6 +1035,10 @@ h2 em {
   color: var(--texto-3);
 }
 
+.precos .linha-frete {
+  font-size: 13px;
+}
+
 .precos strong {
   font-weight: 500;
 }

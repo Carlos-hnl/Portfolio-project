@@ -24,10 +24,10 @@ const SITE = {
 const PRINTS = {
   papel: "Papel de algodão, impressão fine art",
   observacao: "Assinados à mão.",
-  frete: "Frete incluso: R$ 40 do print + R$ 10 de envio.",
+  frete: 10,                        // frete fixo em reais, cobrado à parte (0 = sem frete)
   tamanhos: [
-    { nome: "A4", medida: "21 × 29,7 cm", preco: "R$ 50" },
-    { nome: "A3", medida: "29,7 × 42 cm", preco: "R$ 50" },
+    { nome: "A4", medida: "21 × 29,7 cm", valor: 30 },   // valor em reais, sem o frete
+    { nome: "A3", medida: "29,7 × 42 cm", valor: 50 },
   ],
 };
 
