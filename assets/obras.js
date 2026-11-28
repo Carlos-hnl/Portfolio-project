@@ -336,10 +336,10 @@ const LIVROS = [
     trabalho: "Capa e ilustrações",
     tipo: "Livro infantil",
     autor: "Cleia Nascimento",
-    editora: "",
-    ano: "",
+    editora: "Xará",
+    ano: "2026",
     paginas: "",
-    descricao: "",
+    descricao: "Este menino curioso entende tudo ao pé da letra, do jeitinho que está no dicionário. Por causa disso, às vezes, parece que o mundo fica... Sem pé nem cabeça!",
     capa: "menino-literal-capa",
     ilustracoes: [
       { id: "menino-literal-01", legenda: "", alt: "Menino lendo um livro numa poltrona enorme, cercado de pontos de interrogação vermelhos, enquanto dois adultos conversam ao fundo." },
