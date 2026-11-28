@@ -279,9 +279,13 @@ h2 em {
 }
 
 .hero .hero-nome {
-  font-size: clamp(56px, 10vw, 128px);
-  line-height: 0.95;
-  margin-bottom: 20px;
+  margin: 4px 0 24px;
+  line-height: 0;
+}
+
+.hero-nome img {
+  width: clamp(280px, 44vw, 620px);
+  height: auto;
 }
 
 .hero-sub {
