@@ -318,8 +318,8 @@ const SOBRE = {
   foto: "artista",                  // id da imagem do retrato
   titulo: "Um traço para cada inquietação.",
   bio: [
-    "Sou um artista visual que explora emoções humanas por meio do grafite, do lápis e da fotografia. Cada obra é um fragmento de sentimentos, inquietações e experiências que ganham forma em traços, sombras e luz.",
-    "Meu trabalho transita entre o figurativo e o abstrato, buscando provocar reflexão e despertar sensações em quem observa.",
+    "Sou um artista visual que explora emoções humanas por meio do grafite e da pintura a óleo. Cada obra é um fragmento de sentimentos, inquietações e experiências que ganham forma em traços, sombras e luz.",
+    "Meu trabalho transita entre o figurativo e o abstrato, buscando provocar reflexão e despertar sensações muitas vezes desconfortáveis em quem observa.",
   ],
   local: "",                        // ex.: "Vive e trabalha em Niterói, RJ"
 
