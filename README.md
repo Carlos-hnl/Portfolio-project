@@ -101,6 +101,19 @@ O livro aparece em **Livros**, ganha página própria (`livro.html?id=menino-voa
 
 No bloco `SOBRE` de `assets/obras.js` ficam a biografia, a cidade, as listas de exposições, formação e publicações e as perguntas frequentes. Listas vazias não aparecem no site.
 
+## Pedido online de prints (formulário + Pix)
+
+O botão **Comprar print · Pix** abre `pedido.html`, onde a pessoa escolhe tamanho e quantidade e preenche nome, e-mail, WhatsApp, CPF, endereço (o CEP preenche o resto) e dedicatória. Ao enviar:
+
+1. os dados chegam no seu e-mail pelo **Web3Forms**, com assunto `Novo pedido HNLXXXXXX: Obra (A3) × 2 — R$ 110`. A pessoa não vê para onde foi;
+2. aparece o **Pix com o valor exato** (QR code e Copia e Cola), com o número do pedido no código.
+
+Para ligar, preencha em `SITE` (em `assets/obras.js`):
+- `formulario`: a chave de acesso do Web3Forms (crie em web3forms.com com o seu e-mail);
+- `pix.chave`, `pix.nome` e `pix.cidade`: sua chave Pix e o nome/cidade como aparecem no banco.
+
+Enquanto algum estiver vazio, os prints continuam com os botões de WhatsApp e e-mail. Confira sempre no app do banco se o Pix entrou antes de enviar.
+
 ## Contato
 
 Em `SITE`, no início de `assets/obras.js`: `email`, `instagram` e `whatsapp`. Com o WhatsApp preenchido, todos os botões de compra abrem uma conversa com a mensagem pronta. Sem ele, abrem um e-mail.

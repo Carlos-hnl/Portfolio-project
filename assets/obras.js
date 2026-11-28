@@ -17,6 +17,15 @@ const SITE = {
   email: "carloshnl.art@gmail.com",
   instagram: "carlos_hnl",          // só o usuário, sem @
   whatsapp: "5521988300006",        // só números: 55 (Brasil) + DDD + número
+
+  // ---- Pedido online de prints (formulário + Pix) ----
+  // Enquanto algum destes estiver vazio, os prints continuam com os botões de WhatsApp/e-mail.
+  formulario: "",                   // chave de acesso do Web3Forms (web3forms.com), que envia os pedidos para o seu e-mail
+  pix: {
+    chave: "",                      // sua chave Pix (de preferência a chave aleatória)
+    nome: "",                       // nome do recebedor, como no banco (até 25 letras, sem acento)
+    cidade: "",                     // cidade do recebedor (até 15 letras)
+  },
 };
 
 // ---------------- Prints (reproduções) ----------------

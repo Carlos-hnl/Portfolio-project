@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido — Carlos HNL</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0b">
+
+  <link rel="icon" href="img/logo-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/obras.js" defer></script>
+  <script src="assets/imagens.js" defer></script>
+  <script src="assets/vendor/qrcode.js" defer></script>
+  <script src="assets/pix.js" defer></script>
+  <script src="assets/pedido.js" defer></script>
+  <script src="assets/main.js" defer></script>
+</head>
+<body data-pagina="pedido">
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo"></header>
+
+  <main id="conteudo" class="pagina-obra pedido">
+    <a class="voltar" id="voltar" href="venda.html">← Voltar</a>
+
+    <!-- Passo 1: formulário -->
+    <div class="pedido-grade" id="passo-dados">
+      <form class="pedido-form" id="form-pedido" novalidate>
+        <p class="rotulo">Pedido</p>
+        <h1>Seus dados para o envio</h1>
+        <p class="pedido-intro">Preencha para gerar o pagamento por Pix. Os dados vão direto para o artista e são usados só para entregar o seu pedido.</p>
+
+        <fieldset>
+          <legend>Contato</legend>
+          <div class="campos">
+          <label class="campo campo-cheio">Nome completo
+            <input name="nome" autocomplete="name" required>
+          </label>
+          <label class="campo">E-mail
+            <input name="email" type="email" autocomplete="email" inputmode="email" required>
+            <small>Você recebe a confirmação do pedido aqui.</small>
+          </label>
+          <label class="campo">WhatsApp
+            <input name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(21) 99999-9999" required>
+            <small>Para avisos sobre o envio.</small>
+          </label>
+          <label class="campo">CPF
+            <input name="cpf" inputmode="numeric" placeholder="000.000.000-00" required>
+            <small>Necessário para a postagem.</small>
+          </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Endereço de entrega</legend>
+          <div class="campos">
+          <label class="campo">CEP
+            <input name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" required>
+            <small id="cep-status">O endereço é preenchido automaticamente.</small>
+          </label>
+          <label class="campo campo-cheio">Rua
+            <input name="rua" autocomplete="address-line1" required>
+          </label>
+          <label class="campo">Número
+            <input name="numero" required>
+          </label>
+          <label class="campo">Complemento
+            <input name="complemento" autocomplete="address-line2" placeholder="Opcional">
+          </label>
+          <label class="campo">Bairro
+            <input name="bairro" required>
+          </label>
+          <label class="campo">Cidade
+            <input name="cidade" autocomplete="address-level2" required>
+          </label>
+          <label class="campo">Estado
+            <select name="uf" autocomplete="address-level1" required>
+              <option value="">—</option>
+            </select>
+          </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Detalhes</legend>
+          <div class="campos">
+          <label class="opcao">
+            <input type="checkbox" name="quer_dedicatoria" id="quer-dedicatoria">
+            <span>Quero dedicatória</span>
+          </label>
+          <label class="campo campo-cheio" id="campo-dedicatoria" hidden>Para quem é a dedicatória?
+            <input name="dedicatoria" maxlength="80" placeholder="Ex.: Para a Ana, com carinho">
+          </label>
+          <label class="campo campo-cheio">Observações
+            <textarea name="observacoes" rows="3" maxlength="500" placeholder="Opcional"></textarea>
+          </label>
+          </div>
+        </fieldset>
+
+        <label class="opcao consentimento">
+          <input type="checkbox" name="consentimento" required>
+          <span>Autorizo o uso dos meus dados para processar e entregar este pedido.</span>
+        </label>
+
+        <!-- Armadilha para robôs: pessoas não veem este campo -->
+        <input type="checkbox" name="botcheck" class="visualmente-oculto" tabindex="-1" autocomplete="off">
+
+        <p class="pedido-erro" id="erro-form" role="alert" hidden></p>
+        <button class="botao botao-grande" type="submit" id="enviar">Continuar para o pagamento</button>
+      </form>
+
+      <aside class="pedido-resumo" id="resumo"></aside>
+    </div>
+
+    <!-- Passo 2: pagamento -->
+    <section class="pedido-pagamento" id="passo-pagamento" hidden></section>
+
+    <div class="nao-encontrada" id="nao-encontrada" hidden>
+      <h1>Produto não encontrado.</h1>
+      <p><a class="botao" href="venda.html">Ver obras à venda</a></p>
+    </div>
+  </main>
+
+  <footer class="rodape"></footer>
+</body>
+</html>

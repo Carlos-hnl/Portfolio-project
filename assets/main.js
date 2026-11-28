@@ -53,6 +53,13 @@ function telefoneLegivel(numero = "") {
   return n.length >= 10 ? `(${n.slice(0, 2)}) ${n.slice(2, -4)}-${n.slice(-4)}` : numero;
 }
 
+// Pedido online de prints: só liga quando o formulário (Web3Forms) e o Pix estão configurados
+function pedidosAtivos() {
+  return Boolean(SITE.formulario && SITE.pix && SITE.pix.chave && SITE.pix.nome && SITE.pix.cidade);
+}
+const linkPedidoPrint = (obra, tamanho = 0) =>
+  `pedido.html?obra=${encodeURIComponent(obra.id)}&tamanho=${tamanho}`;
+
 // Par de botões: WhatsApp (principal) e e-mail
 function botoesPedido(assunto, mensagem, { secundario = false } = {}) {
   const email = `<a class="botao botao-linha" href="${linkEmail(assunto, mensagem)}">Pedir por e-mail</a>`;
@@ -437,7 +444,12 @@ function paginaObra() {
         ? ` por ${reais(t.valor)}${PRINTS.frete ? ` + ${reais(PRINTS.frete)} de frete (total ${reais(t.valor + PRINTS.frete)})` : ""}`
         : "";
       const msg = `Olá! Quero o print de "${obra.titulo}" no tamanho ${t.nome} (${t.medida})${valor}. Como faço o pagamento?`;
-      pedirPrint.innerHTML = botoesPedido(`Print: ${obra.titulo} (${t.nome})`, msg);
+      pedirPrint.innerHTML = pedidosAtivos()
+        ? `<div class="pedido-botoes">
+            <a class="botao" href="${linkPedidoPrint(obra, Number($('input[name="tamanho"]:checked').value))}">Comprar print · Pix</a>
+            <a class="botao botao-linha" href="${linkWhatsApp(msg)}" target="_blank" rel="noopener">Dúvidas? Fale comigo</a>
+          </div>`
+        : botoesPedido(`Print: ${obra.titulo} (${t.nome})`, msg);
     };
     $(".tamanhos").addEventListener("change", atualizar);
     atualizar();
@@ -864,6 +876,7 @@ preencherContatos();
   venda: paginaVenda,
   esbocos: paginaEsbocos,
   livros: paginaLivros,
+  pedido: typeof paginaPedido === "function" ? paginaPedido : () => {},
   livro: paginaLivro,
   sobre: paginaSobre,
 }[ESTA_PAGINA] || (() => {}))();
