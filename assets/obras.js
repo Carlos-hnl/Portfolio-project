@@ -24,9 +24,10 @@ const SITE = {
 const PRINTS = {
   papel: "Papel de algodão, impressão fine art",
   observacao: "Assinados à mão.",
+  frete: "Frete incluso: R$ 40 do print + R$ 10 de envio.",
   tamanhos: [
-    { nome: "A4", medida: "21 × 29,7 cm", preco: "Sob consulta" },
-    { nome: "A3", medida: "29,7 × 42 cm", preco: "Sob consulta" },
+    { nome: "A4", medida: "21 × 29,7 cm", preco: "R$ 50" },
+    { nome: "A3", medida: "29,7 × 42 cm", preco: "R$ 50" },
   ],
 };
 
@@ -86,7 +87,7 @@ const OBRAS = [
     descricao: "",
     alt: "Homem de terno sem cabeça, com a lua no lugar do rosto, caminhando por uma rua de pedra à noite com um livro sob o braço, enquanto dois cães latem.",
     destaque: true,
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
     id: "inalcancavel",
@@ -97,7 +98,7 @@ const OBRAS = [
     dimensoes: "A4",
     descricao: "",
     alt: "Uma mão gigante segura um círculo luminoso acima de um pé enorme, por onde pequenas figuras humanas tentam escalar.",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
     id: "desespero",
@@ -108,7 +109,7 @@ const OBRAS = [
     dimensoes: "A5",
     descricao: "",
     alt: "Rosto deformado com a boca aberta num grito cheio de dentes, apertado por mãos que cobrem a cabeça.",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
     id: "jardim",
@@ -119,7 +120,7 @@ const OBRAS = [
     dimensoes: "A5",
     descricao: "",
     alt: "Figura de gorro pontudo, como um gnomo, escondida entre cogumelos gigantes e mato escuro.",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
     id: "rastro",
@@ -130,7 +131,7 @@ const OBRAS = [
     dimensoes: "A5",
     descricao: "",
     alt: "Pequena figura caminhando sobre a borda de uma folha enorme, sob uma lua cheia.",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
     id: "livro-aberto",
@@ -141,7 +142,7 @@ const OBRAS = [
     dimensoes: "A5",
     descricao: "",
     alt: "Figura de paletó cuja cabeça é um livro aberto com um olho desenhado nas páginas.",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
     id: "brincando-de-voar",
@@ -165,7 +166,7 @@ const OBRAS = [
     dimensoes: "A5",
     descricao: "",
     alt: "Coruja-das-torres de asas abertas descendo sobre um amontoado de figuras em tons de vermelho e roxo, contra um fundo preto.",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
     id: "portal",
@@ -177,7 +178,7 @@ const OBRAS = [
     dimensoes: "A4",
     descricao: "",
     alt: "Figura nua encolhida dentro de uma fenda luminosa alaranjada, cercada por mechas escuras como cabelos, com um ponto de luz no alto.",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
     id: "cama",
@@ -213,7 +214,7 @@ const OBRAS = [
     dimensoes: "13 x 21 cm",
     descricao: "",
     alt: "Figura escura de olhos vermelhos com as mãos unidas diante de um prato azul vazio, onde uma pequena pessoa está sentada, sobre uma mesa vermelha.",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
     id: "pula-pula",
@@ -224,7 +225,7 @@ const OBRAS = [
     dimensoes: "A4",
     descricao: "",
     alt: "Tirinha em três quadros: crianças pulando numa cama elástica cercada por rede, o rosto de um menino rindo e as crianças flutuando no escuro como no espaço.",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
     id: "morto-vivo",
@@ -235,7 +236,7 @@ const OBRAS = [
     dimensoes: "A4",
     descricao: "",
     alt: "Tirinha em três quadros: homem deitado na cama olhando o celular, cada vez mais abatido. No último quadro ele diz \"Mas eu tô vivo!\" e a legenda responde \"Exatamente...\".",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
     id: "eles-funcionam",
@@ -246,7 +247,7 @@ const OBRAS = [
     dimensoes: "A4",
     descricao: "",
     alt: "Tirinha em três quadros: homem careca aproxima os dedos dos próprios olhos, cobre-os e diz \"É, eles funcionam. Eu realmente vejo o que vejo.\"",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
     id: "cerebro",
@@ -257,7 +258,7 @@ const OBRAS = [
     dimensoes: "A4",
     descricao: "",
     alt: "Página de quadrinhos: uma figura atravessa túneis e escadas até um cérebro sobre um pedestal e pergunta \"E agora? O que faço?\". Um homem desenhando à mesa responde \"Des-liga.\"",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
     id: "contorcionismo-1",
@@ -268,7 +269,7 @@ const OBRAS = [
     dimensoes: "A5",
     descricao: "",
     alt: "Figura magra curvada para a frente, apoiada nos pés e nas mãos, com a cabeça dentro de um círculo branco.",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
     id: "contorcionismo-2",
@@ -279,7 +280,7 @@ const OBRAS = [
     dimensoes: "A5",
     descricao: "",
     alt: "Figura agachada abraçando os joelhos, com a cabeça dentro de um círculo branco.",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
     id: "contorcionismo-3",
@@ -290,7 +291,7 @@ const OBRAS = [
     dimensoes: "A5",
     descricao: "",
     alt: "Figura em ponte, com o rosto de cabeça para baixo dentro de um círculo branco entre as pernas.",
-    venda: { original: { status: "disponivel", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: true },
   },
 ];
 

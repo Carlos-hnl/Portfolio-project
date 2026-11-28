@@ -70,10 +70,12 @@ const originalAVenda = (obra) => ["disponivel", "reservado"].includes(statusOrig
 const temPrint = (obra) => Boolean(obra.venda && obra.venda.prints);
 const precoOriginal = (obra) => original(obra).preco || "Sob consulta";
 
+// Preço que aparece no catálogo: o valor único, ou "a partir de" se variar por tamanho
 function precoPrintInicial() {
-  const primeiro = PRINTS.tamanhos[0];
-  if (!primeiro) return "";
-  return /\d/.test(primeiro.preco) ? `a partir de ${primeiro.preco}` : primeiro.preco;
+  const precos = [...new Set(PRINTS.tamanhos.map((t) => t.preco))];
+  if (!precos.length) return "";
+  if (precos.length === 1 || !/\d/.test(precos[0])) return precos[0];
+  return `a partir de ${precos[0]}`;
 }
 
 // =============== Partes comuns ===============
@@ -313,6 +315,7 @@ function blocoVenda(obra) {
             )
             .join("")}
         </fieldset>
+        ${PRINTS.frete ? `<p class="nota nota-frete">${esc(PRINTS.frete)}</p>` : ""}
         <div id="pedir-print"></div>
       </div>`);
   }
@@ -375,7 +378,8 @@ function paginaObra() {
   if (pedirPrint) {
     const atualizar = () => {
       const t = PRINTS.tamanhos[Number($('input[name="tamanho"]:checked').value)];
-      const msg = `Olá! Tenho interesse no print de "${obra.titulo}" no tamanho ${t.nome} (${t.medida}). Pode me passar valores e prazo?`;
+      const valor = /\d/.test(t.preco) ? ` por ${t.preco}${PRINTS.frete ? " com frete" : ""}` : "";
+      const msg = `Olá! Quero o print de "${obra.titulo}" no tamanho ${t.nome} (${t.medida})${valor}. Como faço o pagamento?`;
       pedirPrint.innerHTML = botoesPedido(`Print: ${obra.titulo} (${t.nome})`, msg);
     };
     $(".tamanhos").addEventListener("change", atualizar);
@@ -453,7 +457,7 @@ function paginaVenda() {
         const status = statusOriginal(obra);
         linhas.push(`<li><span>Original</span><strong>${status === "reservado" ? "Reservado" : esc(precoOriginal(obra))}</strong></li>`);
       }
-      if (temPrint(obra)) linhas.push(`<li><span>Print</span><strong>${esc(precoPrintInicial())}</strong></li>`);
+      if (temPrint(obra)) linhas.push(`<li><span>Print${PRINTS.frete ? " (com frete)" : ""}</span><strong>${esc(precoPrintInicial())}</strong></li>`);
 
       return `
       <a class="item-venda revelar" href="${linkObra(obra)}" data-tipos="${tipos.join(" ")}">

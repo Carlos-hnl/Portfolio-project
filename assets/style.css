@@ -688,6 +688,11 @@ h2 em {
   margin-bottom: 16px;
 }
 
+.nota-frete {
+  color: var(--texto);
+  margin-bottom: 12px;
+}
+
 .pedido-botoes {
   display: grid;
   gap: 8px;
@@ -697,13 +702,23 @@ h2 em {
   width: 100%;
 }
 
-.encomenda-botoes .pedido-botoes {
+.encomenda-botoes .nota-frete {
+  color: var(--texto);
+  margin-bottom: 12px;
+}
+
+.pedido-botoes {
   grid-template-columns: auto auto;
 }
 
 @media (max-width: 700px) {
   .encomenda-botoes,
-  .encomenda-botoes .pedido-botoes {
+  .encomenda-botoes .nota-frete {
+  color: var(--texto);
+  margin-bottom: 12px;
+}
+
+.pedido-botoes {
     width: 100%;
     grid-template-columns: 1fr;
   }
