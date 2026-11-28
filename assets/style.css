@@ -1239,6 +1239,166 @@ h2 em {
   padding-right: 0;
 }
 
+/* Carrossel de ilustrações */
+.carrossel-palco {
+  position: relative;
+}
+
+.carrossel-trilha {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  background: var(--fundo-2);
+}
+
+.carrossel-trilha::-webkit-scrollbar {
+  display: none;
+}
+
+.carrossel-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 3vw, 32px);
+}
+
+.carrossel-imagem {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: zoom-in;
+}
+
+.carrossel-imagem img {
+  width: auto;
+  max-width: 100%;
+  max-height: min(70vh, 720px);
+  object-fit: contain;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+}
+
+.carrossel-slide figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--texto-2);
+}
+
+.carrossel-seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--linha);
+  border-radius: 50%;
+  background: rgba(11, 11, 11, 0.75);
+  color: var(--texto);
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.carrossel-seta:hover {
+  background: var(--texto);
+  color: var(--fundo);
+  border-color: var(--texto);
+}
+
+.carrossel-anterior {
+  left: 16px;
+}
+
+.carrossel-proxima {
+  right: 16px;
+}
+
+.carrossel-rodape {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.carrossel-contador {
+  flex: none;
+  min-width: 4.5em;
+  font-size: 14px;
+  color: var(--texto-2);
+}
+
+.carrossel-miniaturas {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px 2px;
+}
+
+.carrossel-miniaturas::-webkit-scrollbar {
+  display: none;
+}
+
+.carrossel-mini {
+  flex: none;
+  width: 88px;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  border: 1px solid transparent;
+  background: var(--fundo-2);
+  opacity: 0.45;
+  cursor: pointer;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.carrossel-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carrossel-mini:hover {
+  opacity: 0.8;
+}
+
+.carrossel-mini.ativa {
+  opacity: 1;
+  border-color: var(--texto);
+}
+
+@media (max-width: 700px) {
+  .carrossel-seta {
+    width: 40px;
+    height: 40px;
+    font-size: 26px;
+  }
+
+  .carrossel-anterior {
+    left: 6px;
+  }
+
+  .carrossel-proxima {
+    right: 6px;
+  }
+
+  .carrossel-rodape {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .carrossel-mini {
+    width: 64px;
+  }
+}
+
 /* Setas do zoom (galeria dos livros) */
 .zoom-seta {
   position: absolute;

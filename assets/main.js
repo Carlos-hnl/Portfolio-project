@@ -703,6 +703,88 @@ function blocoVendaLivro(livro) {
     </div>`;
 }
 
+// Carrossel: uma imagem por vez, setas, contador, miniaturas e deslize no celular
+function montarCarrossel(container, itens, livro, aoClicar) {
+  const alt = (il, i) => il.alt || il.legenda || `Ilustração ${i + 1} de ${livro.titulo}`;
+  container.className = "carrossel";
+  container.innerHTML = `
+    <div class="carrossel-palco">
+      <div class="carrossel-trilha" tabindex="0" aria-label="Ilustrações de ${esc(livro.titulo)}" aria-roledescription="carrossel">
+        ${itens.map((il, i) => `
+          <figure class="carrossel-slide" aria-label="${i + 1} de ${itens.length}">
+            <button class="carrossel-imagem" data-indice="${i}" aria-label="Ver em tela cheia">
+              ${imgHTML(il.id, alt(il, i), { sizes: "(max-width: 900px) 92vw, 1100px", lazy: i > 1 })}
+            </button>
+            ${il.legenda ? `<figcaption>${esc(il.legenda)}</figcaption>` : ""}
+          </figure>`).join("")}
+      </div>
+      <button class="carrossel-seta carrossel-anterior" aria-label="Ilustração anterior">‹</button>
+      <button class="carrossel-seta carrossel-proxima" aria-label="Próxima ilustração">›</button>
+    </div>
+    <div class="carrossel-rodape">
+      <span class="carrossel-contador" aria-live="polite"></span>
+      <div class="carrossel-miniaturas">
+        ${itens.map((il, i) => `
+          <button class="carrossel-mini" data-indice="${i}" aria-label="Ir para a ilustração ${i + 1}">
+            <img src="${caminhoImagem(il.id)}" alt="" loading="lazy" decoding="async">
+          </button>`).join("")}
+      </div>
+    </div>`;
+
+  const trilha = $(".carrossel-trilha", container);
+  const minis = $$(".carrossel-mini", container);
+  const contador = $(".carrossel-contador", container);
+  let atual = 0;
+
+  const marcar = (i) => {
+    atual = i;
+    contador.textContent = `${i + 1} de ${itens.length}`;
+    minis.forEach((m, k) => m.classList.toggle("ativa", k === i));
+    const mini = minis[i];
+    const faixa = mini.parentElement;
+    faixa.scrollTo({ left: mini.offsetLeft - faixa.clientWidth / 2 + mini.clientWidth / 2, behavior: "smooth" });
+  };
+  let navegando;
+  const irPara = (i) => {
+    const n = (i + itens.length) % itens.length;
+    clearTimeout(navegando);
+    navegando = setTimeout(() => (navegando = null), 900);
+    trilha.scrollTo({ left: n * trilha.clientWidth, behavior: "smooth" });
+    marcar(n);
+  };
+
+  $(".carrossel-anterior", container).addEventListener("click", () => irPara(atual - 1));
+  $(".carrossel-proxima", container).addEventListener("click", () => irPara(atual + 1));
+  minis.forEach((m) => m.addEventListener("click", () => irPara(Number(m.dataset.indice))));
+  $$(".carrossel-imagem", container).forEach((b) =>
+    b.addEventListener("click", () => aoClicar(Number(b.dataset.indice), b))
+  );
+
+  // Atualiza o contador quando a pessoa arrasta com o dedo
+  let espera;
+  trilha.addEventListener("scroll", () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      if (navegando) return; // ainda indo para o destino de uma seta
+      const i = Math.round(trilha.scrollLeft / trilha.clientWidth);
+      if (i !== atual) marcar(i);
+    }, 80);
+  });
+
+  // Setas do teclado trocam a ilustração (quando o zoom está fechado)
+  document.addEventListener("keydown", (e) => {
+    const zoom = $("#zoom");
+    if ((zoom && !zoom.hidden) || e.target.matches("input, textarea")) return;
+    if (e.key === "ArrowLeft") irPara(atual - 1);
+    if (e.key === "ArrowRight") irPara(atual + 1);
+  });
+
+  // Mantém a posição certa se a janela mudar de tamanho
+  window.addEventListener("resize", () => (trilha.scrollLeft = atual * trilha.clientWidth));
+
+  marcar(0);
+}
+
 function paginaLivro() {
   const id = new URLSearchParams(location.search).get("id");
   const livro = LIVROS.find((l) => l.id === id);
@@ -754,17 +836,9 @@ function paginaLivro() {
   if (ilustracoes.length) {
     $("#galeria-livro").hidden = false;
     $("#contagem-ilustracoes").textContent = `${ilustracoes.length} ${ilustracoes.length === 1 ? "ilustração" : "ilustrações"}`;
-    $("#ilustracoes").innerHTML = ilustracoes
-      .map((il, i) => `
-        <button class="cartao esboco revelar" data-indice="${i}">
-          <div class="moldura">${imgHTML(il.id, il.alt || il.legenda || `Ilustração ${i + 1} de ${livro.titulo}`)}</div>
-          ${il.legenda ? `<div class="cartao-legenda"><span class="cartao-serie">${esc(il.legenda)}</span></div>` : ""}
-        </button>`)
-      .join("");
-    $$("#ilustracoes .esboco").forEach((botao) =>
-      botao.addEventListener("click", () => abrirZoom(sequencia, Number(botao.dataset.indice) + (capa ? 1 : 0), botao))
-    );
+    montarCarrossel($("#ilustracoes"), ilustracoes, livro, (i, origem) => abrirZoom(sequencia, i + (capa ? 1 : 0), origem));
   }
+
 
   const compartilhar = $("#compartilhar");
   compartilhar.addEventListener("click", async () => {
