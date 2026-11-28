@@ -688,8 +688,25 @@ h2 em {
   margin-bottom: 16px;
 }
 
+.pedido-botoes {
+  display: grid;
+  gap: 8px;
+}
+
 .compra .botao {
   width: 100%;
+}
+
+.encomenda-botoes .pedido-botoes {
+  grid-template-columns: auto auto;
+}
+
+@media (max-width: 700px) {
+  .encomenda-botoes,
+  .encomenda-botoes .pedido-botoes {
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
 }
 
 .status {

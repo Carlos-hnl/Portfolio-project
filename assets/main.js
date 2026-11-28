@@ -38,10 +38,26 @@ const linkObra = (obra) => `obra.html?id=${encodeURIComponent(obra.id)}`;
 const obraPorId = (id) => OBRAS.find((o) => o.id === id);
 const nomeSerie = (obra) => (obra.serie && SERIES[obra.serie] ? SERIES[obra.serie].nome : "");
 
-// Link de pedido: WhatsApp se houver número, senão e-mail
-function linkPedido(assunto, mensagem) {
-  if (SITE.whatsapp) return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(mensagem)}`;
-  return `mailto:${SITE.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(mensagem)}`;
+// Links de pedido com a mensagem já escrita
+const linkWhatsApp = (mensagem = "") =>
+  `https://wa.me/${SITE.whatsapp}${mensagem ? `?text=${encodeURIComponent(mensagem)}` : ""}`;
+const linkEmail = (assunto, mensagem) =>
+  `mailto:${SITE.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(mensagem)}`;
+
+// "5521988300006" -> "(21) 98830-0006"
+function telefoneLegivel(numero = "") {
+  const n = numero.replace(/^55/, "");
+  return n.length >= 10 ? `(${n.slice(0, 2)}) ${n.slice(2, -4)}-${n.slice(-4)}` : numero;
+}
+
+// Par de botões: WhatsApp (principal) e e-mail
+function botoesPedido(assunto, mensagem, { secundario = false } = {}) {
+  const email = `<a class="botao botao-linha" href="${linkEmail(assunto, mensagem)}">Pedir por e-mail</a>`;
+  if (!SITE.whatsapp) return `<div class="pedido-botoes">${email.replace("botao-linha", secundario ? "botao-linha" : "")}</div>`;
+  return `<div class="pedido-botoes">
+    <a class="botao${secundario ? " botao-linha" : ""}" href="${linkWhatsApp(mensagem)}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+    ${email}
+  </div>`;
 }
 
 // =============== Regras de venda ===============
@@ -103,6 +119,7 @@ function montarRodape() {
     <span class="rodape-contato">
       <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
       ${SITE.instagram ? `<a href="https://instagram.com/${esc(SITE.instagram)}" target="_blank" rel="noopener">@${esc(SITE.instagram)}</a>` : ""}
+      ${SITE.whatsapp ? `<a href="${linkWhatsApp()}" target="_blank" rel="noopener">WhatsApp ${telefoneLegivel(SITE.whatsapp)}</a>` : ""}
     </span>
     <a href="#conteudo">Voltar ao topo ↑</a>`;
 }
@@ -118,7 +135,7 @@ function preencherContatos() {
 
   const redes = [];
   if (SITE.instagram) redes.push([`@${SITE.instagram}`, `https://instagram.com/${SITE.instagram}`]);
-  if (SITE.whatsapp) redes.push(["WhatsApp", `https://wa.me/${SITE.whatsapp}`]);
+  if (SITE.whatsapp) redes.push([`WhatsApp ${telefoneLegivel(SITE.whatsapp)}`, linkWhatsApp()]);
   $$("[data-redes]").forEach((ul) => {
     ul.innerHTML = redes
       .map(([nome, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${nome} ↗</a></li>`)
@@ -256,10 +273,10 @@ function blocoVenda(obra) {
     let acao;
     if (status === "disponivel") {
       const msg = `Olá! Tenho interesse no original de "${obra.titulo}". Pode me passar mais detalhes?`;
-      acao = `<a class="botao botao-cheio" href="${linkPedido(`Original: ${obra.titulo}`, msg)}" target="_blank" rel="noopener">Tenho interesse no original</a>`;
+      acao = botoesPedido(`Original: ${obra.titulo}`, msg);
     } else if (status === "reservado") {
       const msg = `Olá! Vi que o original de "${obra.titulo}" está reservado. Pode me avisar se ele voltar a ficar disponível?`;
-      acao = `<a class="botao botao-linha botao-cheio" href="${linkPedido(`Original: ${obra.titulo}`, msg)}" target="_blank" rel="noopener">Avise-me se ficar disponível</a>`;
+      acao = `<p class="nota">Quer ser avisado se ele voltar a ficar disponível?</p>${botoesPedido(`Original: ${obra.titulo}`, msg, { secundario: true })}`;
     } else {
       acao = `<p class="nota">Esta peça já encontrou um lar.${temPrint(obra) ? " Os prints continuam disponíveis." : ""}</p>`;
     }
@@ -296,7 +313,7 @@ function blocoVenda(obra) {
             )
             .join("")}
         </fieldset>
-        <a class="botao botao-cheio" id="pedir-print" target="_blank" rel="noopener">Pedir este print</a>
+        <div id="pedir-print"></div>
       </div>`);
   }
 
@@ -359,7 +376,7 @@ function paginaObra() {
     const atualizar = () => {
       const t = PRINTS.tamanhos[Number($('input[name="tamanho"]:checked').value)];
       const msg = `Olá! Tenho interesse no print de "${obra.titulo}" no tamanho ${t.nome} (${t.medida}). Pode me passar valores e prazo?`;
-      pedirPrint.href = linkPedido(`Print: ${obra.titulo} (${t.nome})`, msg);
+      pedirPrint.innerHTML = botoesPedido(`Print: ${obra.titulo} (${t.nome})`, msg);
     };
     $(".tamanhos").addEventListener("change", atualizar);
     atualizar();
@@ -459,7 +476,7 @@ function paginaVenda() {
   iniciarFiltros($(".filtros"), () => $$("#catalogo .item-venda"), "tipos", atualizarContagem);
   atualizarContagem();
 
-  $("#botao-encomenda").href = linkPedido(
+  $("#botao-encomenda").innerHTML = botoesPedido(
     "Desenho sob encomenda",
     "Olá! Gostaria de um orçamento para um desenho sob encomenda. A ideia é: "
   );

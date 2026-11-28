@@ -16,7 +16,7 @@ const SITE = {
   descricao: "Artista visual em constante experimentação.",
   email: "carloshnl.art@gmail.com",
   instagram: "carlos_hnl",          // só o usuário, sem @
-  whatsapp: "",                     // só números com DDI e DDD, ex.: "5521999998888"
+  whatsapp: "5521988300006",        // só números: 55 (Brasil) + DDD + número
 };
 
 // ---------------- Prints (reproduções) ----------------
