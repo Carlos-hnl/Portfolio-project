@@ -519,10 +519,6 @@ h2 em {
   --icone: url("icones/instagram.svg");
 }
 
-.icone-whatsapp {
-  --icone: url("icones/whatsapp.svg");
-}
-
 .contato-links a,
 .rodape-contato a {
   display: inline-flex;

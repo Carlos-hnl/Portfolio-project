@@ -139,7 +139,6 @@ function montarRodape() {
     <span class="rodape-contato">
       <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
       ${SITE.instagram ? `<a href="https://instagram.com/${esc(SITE.instagram)}" target="_blank" rel="noopener">${icone("instagram")}@${esc(SITE.instagram)}</a>` : ""}
-      ${SITE.whatsapp ? `<a href="${linkWhatsApp()}" target="_blank" rel="noopener">${icone("whatsapp")}${telefoneLegivel(SITE.whatsapp)}</a>` : ""}
     </span>
     <a href="#conteudo">Voltar ao topo ↑</a>`;
 }
@@ -155,7 +154,6 @@ function preencherContatos() {
 
   const redes = [];
   if (SITE.instagram) redes.push([`${icone("instagram")}@${esc(SITE.instagram)}`, `https://instagram.com/${SITE.instagram}`, "Instagram"]);
-  if (SITE.whatsapp) redes.push([`${icone("whatsapp")}${telefoneLegivel(SITE.whatsapp)}`, linkWhatsApp(), "WhatsApp"]);
   $$("[data-redes]").forEach((ul) => {
     ul.innerHTML = redes
       .map(([nome, url, rede]) => `<li><a href="${url}" target="_blank" rel="noopener" aria-label="${rede}: ${esc(nome.replace(/<[^>]+>/g, ""))}">${nome}</a></li>`)
