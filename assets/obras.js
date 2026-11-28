@@ -187,7 +187,7 @@ const OBRAS = [
     dimensoes: "A4",
     descricao: "",
     alt: "Figura nua encolhida dentro de uma fenda luminosa alaranjada, cercada por mechas escuras como cabelos, com um ponto de luz no alto.",
-    venda: { original: { status: "", preco: "" }, prints: true },
+    venda: { original: { status: "disponivel", preco: "R$ 150", observacao: "Frete a combinar." }, prints: true },
   },
   {
     id: "cama",
