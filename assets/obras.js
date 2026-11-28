@@ -24,7 +24,7 @@ const SITE = {
   pix: {
     chave: "carloshnl.art@gmail.com", // sua chave Pix
     nome: "Carlos H Nascimento",    // nome do recebedor, como no banco (até 25 letras, sem acento)
-    cidade: "",                     // cidade do recebedor (até 15 letras)
+    cidade: "Sao Goncalo",          // cidade do recebedor (até 15 letras, sem acento)
   },
 };
 
