@@ -744,7 +744,7 @@ function paginaLivro() {
     ...(capa ? [{ id: capa, alt: `Capa de ${livro.titulo}`, legenda: `<strong>${esc(livro.titulo)}</strong><br>Capa` }] : []),
     ...ilustracoes.map((il, i) => ({
       id: il.id,
-      alt: il.legenda || `Ilustração ${i + 1} de ${livro.titulo}`,
+      alt: il.alt || il.legenda || `Ilustração ${i + 1} de ${livro.titulo}`,
       legenda: `<strong>${esc(livro.titulo)}</strong><br>${esc(il.legenda || `Ilustração ${i + 1}`)} · ${i + 1} de ${ilustracoes.length}`,
     })),
   ];
@@ -757,7 +757,7 @@ function paginaLivro() {
     $("#ilustracoes").innerHTML = ilustracoes
       .map((il, i) => `
         <button class="cartao esboco revelar" data-indice="${i}">
-          <div class="moldura">${imgHTML(il.id, il.legenda || `Ilustração ${i + 1} de ${livro.titulo}`)}</div>
+          <div class="moldura">${imgHTML(il.id, il.alt || il.legenda || `Ilustração ${i + 1} de ${livro.titulo}`)}</div>
           ${il.legenda ? `<div class="cartao-legenda"><span class="cartao-serie">${esc(il.legenda)}</span></div>` : ""}
         </button>`)
       .join("");

@@ -316,7 +316,7 @@ const OBRAS = [
     paginas: "32",
     descricao: "Sobre o livro e sobre o seu trabalho nele.",
     capa: "nome-do-livro-capa",      // id da imagem da capa
-    ilustracoes: [                   // ids das imagens; legenda é opcional
+    ilustracoes: [                   // ids das imagens; legenda (aparece no site) e alt (descrição para leitores de tela) são opcionais
       { id: "nome-do-livro-01", legenda: "Página dupla de abertura" },
       { id: "nome-do-livro-02", legenda: "" },
     ],
@@ -330,6 +330,35 @@ const OBRAS = [
 */
 
 const LIVROS = [
+  {
+    id: "menino-literal",
+    titulo: "O Menino Literal",
+    trabalho: "Capa e ilustrações",
+    tipo: "Livro infantil",
+    autor: "Cleia Nascimento",
+    editora: "",
+    ano: "",
+    paginas: "",
+    descricao: "",
+    capa: "menino-literal-capa",
+    ilustracoes: [
+      { id: "menino-literal-01", legenda: "", alt: "Menino lendo um livro numa poltrona enorme, cercado de pontos de interrogação vermelhos, enquanto dois adultos conversam ao fundo." },
+      { id: "menino-literal-02", legenda: "", alt: "Menino tocando os dentes de um cavalo sorridente num gramado, ao lado de uma caixa de presente aberta." },
+      { id: "menino-literal-03", legenda: "", alt: "Menino sentado na carteira da escola, sonhando com uma princesa num balão de pensamento." },
+      { id: "menino-literal-04", legenda: "", alt: "Menino sentado na cama à noite, cercado de monstrinhos coloridos espalhados pelo quarto." },
+      { id: "menino-literal-05", legenda: "", alt: "Menino espiando um pote de biscoitos enquanto uma mulher, sentada à mesa ao fundo, aponta para ele." },
+      { id: "menino-literal-06", legenda: "", alt: "Menino pensativo cercado de ditados ilustrados ao pé da letra: Nem tudo que reluz é ouro, Tire seu cavalinho da chuva, Filho de peixe peixinho é, Sem pé nem cabeça e Cada macaco no seu galho." },
+      { id: "menino-literal-07", legenda: "", alt: "Menino e colegas de uniforme escolar, com uma menina assustada em primeiro plano." },
+      { id: "menino-literal-08", legenda: "", alt: "Menino acenando para um disco voador que o ilumina com um feixe de luz à noite." },
+      { id: "menino-literal-09", legenda: "", alt: "Menino com uma lâmpada acesa sobre a cabeça, sentado na maca de um consultório, enquanto o médico conversa com dois adultos." },
+    ],
+    venda: {
+      status: "",                   // "disponivel" quando for vender
+      preco: "",
+      link: "",
+      observacao: "",
+    },
+  },
 ];
 
 /* ---------------- Esboços ----------------
