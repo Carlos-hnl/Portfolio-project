@@ -279,7 +279,8 @@ function blocoVenda(obra) {
     const orig = original(obra);
     let acao;
     if (status === "disponivel") {
-      const msg = `Olá! Tenho interesse no original de "${obra.titulo}". Pode me passar mais detalhes?`;
+      const preco = original(obra).preco ? ` (${original(obra).preco})` : "";
+      const msg = `Olá! Tenho interesse no original de "${obra.titulo}"${preco}. Pode me passar mais detalhes e o valor do frete?`;
       acao = botoesPedido(`Original: ${obra.titulo}`, msg);
     } else if (status === "reservado") {
       const msg = `Olá! Vi que o original de "${obra.titulo}" está reservado. Pode me avisar se ele voltar a ficar disponível?`;
@@ -373,7 +374,7 @@ function paginaObra() {
     ["Dimensões", obra.dimensoes || "—"],
     ["Ano", obra.ano || "—"],
     ["Série", serie],
-    ["Original", status ? STATUS[status] : "Coleção do artista"],
+    ["Original", status ? STATUS[status] : "Indisponível"],
   ].filter(([, v]) => v);
   $("#obra-ficha").innerHTML = ficha.map(([r, v]) => `<div><dt>${r}</dt><dd>${esc(v)}</dd></div>`).join("");
 
