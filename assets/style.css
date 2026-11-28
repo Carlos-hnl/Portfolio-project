@@ -424,7 +424,6 @@ h2 em {
 
 .sobre-foto img {
   width: 100%;
-  filter: grayscale(1) contrast(1.05);
 }
 
 .sobre-texto h2 {
@@ -435,6 +434,10 @@ h2 em {
   color: var(--texto-2);
   font-size: 17px;
   max-width: 56ch;
+}
+
+.sobre-texto .acoes {
+  margin-top: 28px;
 }
 
 .sobre-texto p + p {
