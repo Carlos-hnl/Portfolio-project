@@ -410,20 +410,32 @@ const SOBRE = {
   // Perguntas frequentes. Revise as respostas para que reflitam como você trabalha.
   faq: [
     {
-      pergunta: "Como faço para comprar uma obra?",
-      resposta: "Abra a obra e use o botão de interesse. A mensagem já vai pronta; a partir dela combinamos valor final, pagamento e entrega.",
+      pergunta: "Como compro um print?",
+      resposta: "Abra a obra, escolha o tamanho e clique em \"Comprar print · Pix\". Preencha seus dados de entrega e, em seguida, aparece o Pix com o valor exato (QR code ou Copia e Cola). Se quiser, peça uma dedicatória no próprio formulário.",
+    },
+    {
+      pergunta: "Quanto custam os prints e o frete?",
+      resposta: "A4 (21 × 29,7 cm) sai por R$ 30 e A3 (29,7 × 42 cm) por R$ 50. O frete é fixo de R$ 10 por pedido, para qualquer quantidade de prints.",
+    },
+    {
+      pergunta: "Como sei que o meu pedido foi confirmado?",
+      resposta: "Assim que o Pix for identificado, envio a confirmação para o e-mail e o WhatsApp informados no pedido. Quando o print for postado, você recebe o código de rastreio.",
+    },
+    {
+      pergunta: "Como compro um original?",
+      resposta: "Os originais são peças únicas e o frete depende do tamanho e do endereço. Na página da obra, fale comigo pelo WhatsApp ou por e-mail: a mensagem já vai pronta, e eu respondo com o valor do frete e a forma de pagamento.",
     },
     {
       pergunta: "Qual a diferença entre o original e o print?",
-      resposta: "O original é a peça única, feita à mão. O print é uma reprodução de alta qualidade, impressa sob demanda e assinada.",
+      resposta: "O original é a peça única, feita à mão. O print é uma reprodução impressa sob demanda e assinada.",
     },
     {
-      pergunta: "Você envia para outras cidades?",
-      resposta: "Sim. A forma de envio e o frete são combinados de acordo com o seu endereço.",
+      pergunta: "Você envia para todo o Brasil?",
+      resposta: "Sim. Os prints vão pelos Correios com frete fixo; para originais, o envio é combinado de acordo com o seu endereço.",
     },
     {
-      pergunta: "Aceita encomendas?",
-      resposta: "Sim: retratos, ilustrações e peças a partir de uma ideia ou fotografia. Entre em contato contando o que você imagina.",
+      pergunta: "Aceita encomendas e trabalhos de ilustração?",
+      resposta: "Sim: retratos, ilustrações, capas e livros ilustrados. Conte o que você imagina pelo WhatsApp ou e-mail e eu respondo com uma proposta de prazo e valor.",
     },
     {
       pergunta: "Posso usar as imagens do site?",
