@@ -106,7 +106,6 @@ function montarTopo() {
   $(".topo").innerHTML = `
     <a class="marca" href="./" aria-label="${esc(SITE.nome)}, início">
       <img src="img/logo-192.png" alt="" width="44" height="44">
-      <span class="marca-nome">${esc(SITE.nome)}</span>
     </a>
     <button class="menu-botao" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" class="menu">

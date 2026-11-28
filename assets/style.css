@@ -184,13 +184,6 @@ h2 em {
   height: 44px;
 }
 
-.marca-nome {
-  font-family: var(--serifa);
-  font-size: 22px;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-
 .menu {
   display: flex;
   gap: 36px;
