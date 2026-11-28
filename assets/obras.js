@@ -47,6 +47,11 @@ const CATEGORIAS = {
   pintura: "Pinturas",
 };
 
+// ---------------- Ordem da galeria ----------------
+// Grupos na ordem em que aparecem na página inicial. Dentro de cada grupo,
+// as obras mais recentes vêm primeiro. "desenhos" = obras sem série e sem categoria.
+const ORDEM_GALERIA = ["desenhos", "contorcionismo", "pintura", "quadrinhos"];
+
 // ---------------- Séries ----------------
 const SERIES = {
   quadrinhos: {

@@ -294,10 +294,17 @@ function paginaInicio() {
         .join("")
     : "";
 
-  // Mais recentes primeiro; no mesmo ano, mantém a ordem de obras.js; sem ano vai para o fim
+  // Ordem da galeria: por afinidade visual (ORDEM_GALERIA, em obras.js) e,
+  // dentro de cada grupo, mais recentes primeiro; no mesmo ano vale a ordem de obras.js
+  const ordem = typeof ORDEM_GALERIA !== "undefined" ? ORDEM_GALERIA : [];
+  const grupoDe = (o) => {
+    const chaves = [o.serie, o.categoria, !o.serie && !o.categoria && "desenhos"].filter(Boolean);
+    const pos = chaves.map((c) => ordem.indexOf(c)).filter((p) => p >= 0);
+    return pos.length ? Math.min(...pos) : ordem.length;
+  };
   const anoDe = (o) => parseInt(o.ano, 10) || 0;
   const porAno = OBRAS.map((o, i) => [o, i])
-    .sort(([a, ia], [b, ib]) => anoDe(b) - anoDe(a) || ia - ib)
+    .sort(([a, ia], [b, ib]) => grupoDe(a) - grupoDe(b) || anoDe(b) - anoDe(a) || ia - ib)
     .map(([o]) => o);
 
   $("#galeria").innerHTML = porAno.map(
