@@ -31,7 +31,7 @@ const SITE = {
 // ---------------- Prints (reproduções) ----------------
 // Valem para todas as obras que tiverem  prints: true  em "venda".
 const PRINTS = {
-  papel: "Papel de algodão, impressão fine art",
+  papel: "Papel couchê fosco 300 g/m²",
   observacao: "Assinados à mão.",
   frete: 10,                        // frete fixo em reais, cobrado à parte (0 = sem frete)
   tamanhos: [
