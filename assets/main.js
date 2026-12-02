@@ -489,8 +489,33 @@ function paginaObra() {
   $("#obra-proxima").innerHTML = `<span>Próxima →</span><strong>${esc(proxima.titulo)}</strong>`;
 
   // Zoom
+  // Zoom: imagem principal + fotos extras, navegável com setas
+  const fotos = obra.fotos || [];
+  const sequencia = [
+    { id: obra.id, alt: obra.alt || obra.titulo, legenda: `<strong>${esc(obra.titulo)}</strong>` },
+    ...fotos.map((f, i) => ({
+      id: f.id,
+      alt: f.alt || f.legenda || `${obra.titulo}, foto ${i + 2}`,
+      legenda: `<strong>${esc(obra.titulo)}</strong><br>${esc(f.legenda || "")} · ${i + 2} de ${fotos.length + 1}`,
+    })),
+  ];
   const abrirZoom = iniciarZoom();
-  botaoImagem.addEventListener("click", () => abrirZoom(obra.id, obra.alt || obra.titulo, esc(obra.titulo), botaoImagem));
+  botaoImagem.addEventListener("click", () => abrirZoom(sequencia, 0, botaoImagem));
+
+  if (fotos.length) {
+    const tira = document.createElement("div");
+    tira.className = "obra-fotos";
+    tira.innerHTML = sequencia
+      .map((f, i) => `<button class="obra-foto${i === 0 ? " ativa" : ""}" data-indice="${i}" aria-label="Ver foto ${i + 1}">
+          <img src="${caminhoImagem(f.id)}" alt="" loading="lazy" decoding="async"></button>`)
+      .join("");
+    // agrupa imagem + fotos numa coluna, para não quebrar o layout em duas colunas
+    const coluna = document.createElement("div");
+    coluna.className = "obra-imagem-coluna";
+    botaoImagem.before(coluna);
+    coluna.append(botaoImagem, tira);
+    $$(".obra-foto", tira).forEach((b) => b.addEventListener("click", () => abrirZoom(sequencia, Number(b.dataset.indice), b)));
+  }
 
   // Esboços desta obra
   const esbocos = ESBOCOS.filter((e) => e.obra === obra.id);

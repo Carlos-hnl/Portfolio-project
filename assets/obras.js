@@ -171,6 +171,23 @@ const OBRAS = [
     venda: { original: { status: "", preco: "" }, prints: false },
   },
   {
+    id: "janela-lateral",
+    titulo: "Janela Lateral",
+    serie: "",
+    categoria: "pintura",
+    ano: "2026",
+    tecnica: "Óleo sobre tela",
+    dimensoes: "80 × 60 cm",
+    descricao: "",
+    alt: "Homem tocando violão, iluminado pela luz que entra por uma janela, enquanto a sombra de uma criança se projeta na parede clara ao lado.",
+    fotos: [                        // fotos extras (detalhes, a tela no ambiente)
+      { id: "janela-lateral-2", legenda: "A tela" },
+      { id: "janela-lateral-3", legenda: "Detalhe" },
+      { id: "janela-lateral-4", legenda: "Detalhe" },
+    ],
+    venda: { original: { status: "disponivel", preco: "R$ 1.200", observacao: "Frete a combinar." }, prints: false },
+  },
+  {
     id: "presa",
     titulo: "Presa",
     serie: "",

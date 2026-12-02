@@ -45,6 +45,22 @@ const IMAGENS = {
     640,
     800
   ],
+  "janela-lateral-2": [
+    800,
+    600
+  ],
+  "janela-lateral-3": [
+    800,
+    450
+  ],
+  "janela-lateral-4": [
+    800,
+    450
+  ],
+  "janela-lateral": [
+    800,
+    600
+  ],
   "jardim": [
     640,
     800

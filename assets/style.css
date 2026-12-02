@@ -875,6 +875,43 @@ h2 em {
   margin-bottom: 32px;
 }
 
+/* Fotos extras da obra (detalhes) */
+.obra-imagem-coluna {
+  display: grid;
+  gap: 12px;
+}
+
+.obra-fotos {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.obra-foto {
+  flex: none;
+  width: 84px;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 1px solid var(--linha);
+  background: var(--fundo-2);
+  cursor: zoom-in;
+  opacity: 0.7;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.obra-foto:hover,
+.obra-foto.ativa {
+  opacity: 1;
+  border-color: var(--texto-2);
+}
+
+.obra-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* Zoom em tela cheia */
 .zoom {
   position: fixed;
