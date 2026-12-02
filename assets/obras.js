@@ -185,7 +185,7 @@ const OBRAS = [
       { id: "janela-lateral-3", legenda: "Detalhe" },
       { id: "janela-lateral-4", legenda: "Detalhe" },
     ],
-    venda: { original: { status: "disponivel", preco: "R$ 1.200", observacao: "Frete a combinar." }, prints: false },
+    venda: { original: { status: "disponivel", preco: "R$ 2.000", observacao: "Frete a combinar." }, prints: false },
   },
   {
     id: "presa",
