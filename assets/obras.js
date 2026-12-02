@@ -35,8 +35,8 @@ const PRINTS = {
   observacao: "Assinados à mão.",
   frete: 10,                        // frete fixo em reais, cobrado à parte (0 = sem frete)
   tamanhos: [
-    { nome: "A4", medida: "21 × 29,7 cm", valor: 30 },   // valor em reais, sem o frete
-    { nome: "A3", medida: "29,7 × 42 cm", valor: 50 },
+    { nome: "A4", medida: "21 × 29,7 cm", valor: 35 },   // valor em reais, sem o frete
+    { nome: "A3", medida: "29,7 × 42 cm", valor: 45 },
   ],
 };
 
@@ -415,7 +415,7 @@ const SOBRE = {
     },
     {
       pergunta: "Quanto custam os prints e o frete?",
-      resposta: "A4 (21 × 29,7 cm) sai por R$ 30 e A3 (29,7 × 42 cm) por R$ 50. O frete é fixo de R$ 10 por pedido, para qualquer quantidade de prints.",
+      resposta: "A4 (21 × 29,7 cm) sai por R$ 35 e A3 (29,7 × 42 cm) por R$ 45. O frete é fixo de R$ 10 por pedido, para qualquer quantidade de prints.",
     },
     {
       pergunta: "Como sei que o meu pedido foi confirmado?",
