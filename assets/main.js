@@ -145,6 +145,7 @@ function montarRodape() {
     <span class="rodape-contato">
       <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>
       ${SITE.instagram ? `<a href="https://instagram.com/${esc(SITE.instagram)}" target="_blank" rel="noopener">${icone("instagram")}@${esc(SITE.instagram)}</a>` : ""}
+      <a href="privacidade.html">Privacidade</a>
     </span>
     <a href="#conteudo">Voltar ao topo ↑</a>`;
 }
