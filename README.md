@@ -2,7 +2,7 @@
 
 Site de portfólio feito só com HTML, CSS e JavaScript. Não precisa de servidor nem de banco de dados.
 
-Online: https://carlos-hnl.github.io/Portfolio-project/
+Online: https://carloshnl.com.br/
 
 ## Páginas
 
