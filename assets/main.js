@@ -104,8 +104,8 @@ function precoPrintInicial() {
 function montarTopo() {
   const links = [
     ["Obras", "./#obras", "inicio-obras"],
-    ["Livros", "livros.html", "livros"],
     ["À venda", "venda.html", "venda"],
+    ["Livros", "livros.html", "livros"],
     ["Sobre", "sobre.html", "sobre"],
     ["Contato", ESTA_PAGINA === "sobre" ? "#contato" : "./#contato", "contato"],
   ];
