@@ -34,6 +34,15 @@ function imgHTML(id, alt, { sizes = "(max-width: 700px) 90vw, 30vw", lazy = true
     ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" ${classe ? `class="${classe}"` : ""}>`;
 }
 
+const caminhoVideo = (id) => `videos/${id}.mp4`;
+
+// Vídeo curto que toca sozinho, sem som e em repetição (como um GIF)
+function videoHTML(id, alt) {
+  const [l, a] = medidas(id);
+  return `<video src="${caminhoVideo(id)}" poster="${caminhoImagem(id)}" width="${l}" height="${a}"
+    muted loop playsinline autoplay preload="metadata" aria-label="${esc(alt)}"></video>`;
+}
+
 const linkObra = (obra) => `obra.html?id=${encodeURIComponent(obra.id)}`;
 const obraPorId = (id) => OBRAS.find((o) => o.id === id);
 const nomeSerie = (obra) => (obra.serie && SERIES[obra.serie] ? SERIES[obra.serie].nome : "");
@@ -194,6 +203,11 @@ function iniciarZoom() {
   const zoom = $("#zoom");
   if (!zoom) return () => {};
   const img = $("img", zoom);
+  const video = document.createElement("video");
+  video.className = "zoom-video";
+  video.controls = video.muted = video.loop = video.playsInline = true;
+  video.hidden = true;
+  img.after(video);
   const legenda = $(".zoom-legenda", zoom);
   const setaAnterior = $(".zoom-anterior", zoom);
   const setaProxima = $(".zoom-proxima", zoom);
@@ -202,8 +216,19 @@ function iniciarZoom() {
   let indice = 0;
 
   const mostrar = (item) => {
-    img.src = caminhoImagem(item.id, 1600);
-    img.alt = item.alt || "";
+    img.hidden = Boolean(item.video);
+    video.hidden = !item.video;
+    if (item.video) {
+      img.removeAttribute("src");
+      video.poster = caminhoImagem(item.id, 1600);
+      video.src = caminhoVideo(item.id);
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+      video.removeAttribute("src");
+      img.src = caminhoImagem(item.id, 1600);
+      img.alt = item.alt || "";
+    }
     legenda.innerHTML = item.legenda || "";
   };
   const navegar = (passo) => {
@@ -212,13 +237,14 @@ function iniciarZoom() {
     mostrar(lista[indice]);
   };
   const fechar = () => {
+    video.pause();
     zoom.hidden = true;
     document.body.style.overflow = "";
     if (origem) origem.focus();
   };
 
   zoom.addEventListener("click", (e) => {
-    if (e.target.closest(".zoom-seta")) return;
+    if (e.target.closest(".zoom-seta") || e.target === video) return;
     if (e.target.tagName !== "A") fechar();
   });
   if (setaAnterior) setaAnterior.addEventListener("click", () => navegar(-1));
@@ -240,7 +266,7 @@ function iniciarZoom() {
       lista = null;
       origem = d || null;
     }
-    mostrar(lista ? lista[indice] : { id: a, alt: b, legenda: c });
+    mostrar(lista ? lista[indice] : { id: a, alt: b, legenda: c, video: d && d.dataset.video === "1" });
     const temSetas = Boolean(lista && lista.length > 1);
     if (setaAnterior) setaAnterior.hidden = !temSetas;
     if (setaProxima) setaProxima.hidden = !temSetas;
@@ -523,7 +549,7 @@ function paginaObra() {
   if (esbocos.length) {
     $("#esbocos-relacionados").hidden = false;
     $("#tira-esbocos").innerHTML = esbocos
-      .map((e) => `<a class="tira-item" href="esbocos.html#${e.id}">${imgHTML(e.id, e.titulo, { sizes: "(max-width: 700px) 45vw, 22vw" })}<span>${esc(e.titulo)}</span></a>`)
+      .map((e) => `<a class="tira-item${e.video ? " tira-video" : ""}" href="esbocos.html#${e.id}">${imgHTML(e.id, e.titulo, { sizes: "(max-width: 700px) 45vw, 22vw" })}<span>${esc(e.titulo)}</span></a>`)
       .join("");
   }
 
@@ -625,8 +651,8 @@ function paginaEsbocos() {
   $("#esbocos").innerHTML = ESBOCOS.map((e) => {
     const detalhes = [e.tecnica, e.ano].filter(Boolean).join(" · ");
     return `
-    <button class="cartao esboco revelar" id="${esc(e.id)}" data-id="${esc(e.id)}">
-      <div class="moldura">${imgHTML(e.id, e.titulo)}</div>
+    <button class="cartao esboco revelar" id="${esc(e.id)}" data-id="${esc(e.id)}" data-video="${e.video ? 1 : 0}">
+      <div class="moldura">${e.video ? videoHTML(e.id, e.titulo) + '<span class="selo-video">▶ Vídeo</span>' : imgHTML(e.id, e.titulo)}</div>
       <div class="cartao-legenda">
         <span class="cartao-titulo">${esc(e.titulo)}</span>
         <span class="cartao-serie">${esc(detalhes)}</span>

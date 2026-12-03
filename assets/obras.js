@@ -400,9 +400,39 @@ const LIVROS = [
     nota: "Primeiro estudo para Inalcançável.",
     obra: "inalcancavel",           // id da obra relacionada, ou ""
   },
+
+  Vídeo de processo: acrescente  video: true  e coloque o arquivo em
+  videos/{id}.mp4 (sem som). A imagem {id} vira a capa do vídeo.
 */
 
 const ESBOCOS = [
+  {
+    id: "processo-sombras-no-centro",
+    titulo: "Processo: Sombras no Centro",
+    ano: "2026",
+    tecnica: "Óleo sobre tela",
+    nota: "",
+    obra: "sombras-no-centro",
+    video: true,
+  },
+  {
+    id: "processo-presa",
+    titulo: "Processo: Presa",
+    ano: "2026",
+    tecnica: "Giz pastel oleoso e tinta óleo sobre papel",
+    nota: "",
+    obra: "presa",
+    video: true,
+  },
+  {
+    id: "processo-pula-pula",
+    titulo: "Processo: Pula-Pula",
+    ano: "2024",
+    tecnica: "Grafite sobre papel",
+    nota: "Vídeo acelerado.",
+    obra: "pula-pula",
+    video: true,
+  },
 ];
 
 // ---------------- Página Sobre ----------------

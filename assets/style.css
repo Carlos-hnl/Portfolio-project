@@ -2161,3 +2161,68 @@ h2 em {
   border-top: 1px solid var(--linha);
   font-size: 14px !important;
 }
+
+/* ============================================================
+   Vídeos de processo (Esboços)
+   ============================================================ */
+.moldura video {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.92;
+  transition: opacity 0.4s;
+}
+
+.esboco:hover .moldura video {
+  opacity: 1;
+}
+
+.selo-video {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  background: rgba(11, 11, 11, 0.7);
+  color: var(--texto);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.tira-video {
+  position: relative;
+}
+
+.tira-video::before {
+  content: "▶";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(11, 11, 11, 0.7);
+  color: var(--texto);
+  font-size: 12px;
+}
+
+.zoom-video {
+  max-width: 100%;
+  max-height: calc(100vh - 200px);
+  cursor: default;
+}
+
+.zoom img[hidden],
+.zoom-video[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moldura video {
+    animation: none;
+  }
+}

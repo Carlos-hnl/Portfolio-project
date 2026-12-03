@@ -125,6 +125,18 @@ const IMAGENS = {
     566,
     800
   ],
+  "processo-presa": [
+    800,
+    1422
+  ],
+  "processo-pula-pula": [
+    800,
+    1098
+  ],
+  "processo-sombras-no-centro": [
+    800,
+    447
+  ],
   "pula-pula": [
     800,
     465

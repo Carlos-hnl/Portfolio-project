@@ -89,6 +89,8 @@ Ficam no bloco `PRINTS` no início de `assets/obras.js` e valem para todas as ob
 
 Com o campo `obra` preenchido, o esboço também aparece na página da obra relacionada.
 
+**Vídeo de processo:** acrescente `video: true` ao esboço e coloque o vídeo em `videos/{id}.mp4`. Use vídeo curto, sem som (músicas têm direitos autorais) e com poucos MB; o Claude pode cortar e comprimir para você. A imagem com o mesmo id vira a capa.
+
 ## Adicionar um livro
 
 1. Gere as imagens da capa e das ilustrações como no caso das obras, com nomes que comecem pelo livro, por exemplo `menino-voa-capa.jpg`, `menino-voa-01.jpg`, `menino-voa-02.jpg`...
