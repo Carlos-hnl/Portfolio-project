@@ -388,7 +388,7 @@ const LIVROS = [
   {
     id: "mamae-brinca-comigo",
     titulo: "Mamãe, brinca comigo?",
-    trabalho: "Ilustrações",
+    trabalho: "Capa e ilustrações",
     tipo: "Livro infantil",
     autor: "Cleia Nascimento",
     editora: "Litteris",
