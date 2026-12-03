@@ -81,31 +81,11 @@ const IMAGENS = {
     800,
     566
   ],
-  "menino-literal-03": [
-    800,
-    566
-  ],
   "menino-literal-04": [
     800,
     566
   ],
-  "menino-literal-05": [
-    800,
-    566
-  ],
-  "menino-literal-06": [
-    800,
-    566
-  ],
   "menino-literal-07": [
-    800,
-    566
-  ],
-  "menino-literal-08": [
-    800,
-    566
-  ],
-  "menino-literal-09": [
     800,
     566
   ],
