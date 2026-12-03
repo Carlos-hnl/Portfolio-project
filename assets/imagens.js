@@ -2,7 +2,7 @@
 // Largura e altura da miniatura de cada imagem, para a página não 'pular' ao carregar.
 const IMAGENS = {
   "artista": [
-    624,
+    800,
     800
   ],
   "brincando-de-voar": [
