@@ -42,7 +42,7 @@ const IMAGENS = {
     800
   ],
   "inalcancavel": [
-    640,
+    562,
     800
   ],
   "janela-lateral-2": [
@@ -62,15 +62,15 @@ const IMAGENS = {
     600
   ],
   "jardim": [
-    640,
+    564,
     800
   ],
   "livro-aberto": [
-    800,
+    767,
     800
   ],
   "livro-fechado": [
-    640,
+    553,
     800
   ],
   "menino-literal-01": [
@@ -130,7 +130,7 @@ const IMAGENS = {
     465
   ],
   "rastro": [
-    640,
+    575,
     800
   ],
   "sombras-no-centro": [
