@@ -41,6 +41,10 @@ const IMAGENS = {
     600,
     800
   ],
+  "impressoes-em-versos-capa": [
+    720,
+    800
+  ],
   "inalcancavel": [
     562,
     800

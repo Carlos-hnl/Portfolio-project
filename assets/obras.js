@@ -408,6 +408,25 @@ const LIVROS = [
       observacao: "",
     },
   },
+  {
+    id: "impressoes-em-versos",
+    titulo: "Impressões em versos",
+    trabalho: "Capa",
+    tipo: "Poesia",
+    autor: "Cleia Nascimento",
+    editora: "Autografia",
+    ano: "2021",
+    paginas: "",
+    descricao: "",
+    capa: "impressoes-em-versos-capa",
+    ilustracoes: [],
+    venda: {
+      status: "",                   // "disponivel" quando for vender
+      preco: "",
+      link: "",
+      observacao: "",
+    },
+  },
 ];
 
 // ---------------- Página Sobre ----------------
