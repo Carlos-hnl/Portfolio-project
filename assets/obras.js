@@ -385,6 +385,29 @@ const LIVROS = [
       observacao: "",
     },
   },
+  {
+    id: "mamae-brinca-comigo",
+    titulo: "Mamãe, brinca comigo?",
+    trabalho: "Ilustrações",
+    tipo: "Livro infantil",
+    autor: "Cleia Nascimento",
+    editora: "Litteris",
+    ano: "2023",
+    paginas: "",
+    descricao: "",
+    capa: "mamae-brinca-capa",
+    ilustracoes: [
+      { id: "mamae-brinca-01", legenda: "", alt: "Menino de cabelo cacheado à mesa do lanche, olhando sério para a mãe sorridente, com sanduíches e copos de suco." },
+      { id: "mamae-brinca-02", legenda: "", alt: "Menino sentado na grama sob uma árvore, imaginando um homem de terno que olha o relógio, em tons de cinza." },
+      { id: "mamae-brinca-03", legenda: "", alt: "Menino de jaleco e óculos de proteção puxa a alavanca de uma máquina num laboratório, com várias mulheres iguais enfileiradas." },
+    ],
+    venda: {
+      status: "",                   // "disponivel" quando for vender
+      preco: "",
+      link: "",
+      observacao: "",
+    },
+  },
 ];
 
 // ---------------- Página Sobre ----------------

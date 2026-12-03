@@ -73,6 +73,22 @@ const IMAGENS = {
     553,
     800
   ],
+  "mamae-brinca-01": [
+    800,
+    400
+  ],
+  "mamae-brinca-02": [
+    800,
+    400
+  ],
+  "mamae-brinca-03": [
+    800,
+    400
+  ],
+  "mamae-brinca-capa": [
+    775,
+    800
+  ],
   "menino-literal-01": [
     800,
     566
