@@ -1,11 +1,8 @@
 """
 Gera versões leves (WebP) das imagens do site e anota o tamanho de cada uma.
 
-Você normalmente NÃO precisa rodar isto: quando uma imagem nova é enviada para
-img/originais/ no GitHub, uma automação roda este script sozinha
-(veja .github/workflows/otimizar-imagens.yml).
-
-Para rodar no seu computador (opcional):
+Coloque as imagens em alta resolução em img/originais/ (pasta só local,
+ignorada pelo Git, para que os arquivos grandes não fiquem públicos) e rode:
     pip install pillow
     python tools/otimizar_imagens.py
 

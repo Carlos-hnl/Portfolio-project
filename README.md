@@ -20,14 +20,16 @@ Todo o conteúdo fica em **`assets/obras.js`**. As páginas são montadas a part
 
 ---
 
-## Adicionar uma obra nova pelo navegador (sem instalar nada)
+## Adicionar uma obra nova
 
-**1. Envie a imagem**
-- No GitHub, abra a pasta `img/originais`.
-- Clique em **Add file → Upload files** e arraste a imagem.
-- Clique em **Commit changes**.
+**1. Gere as imagens do site**
 
-Uma automação gera sozinha as versões leves do site em um ou dois minutos. Dá para acompanhar na aba **Actions**.
+Os arquivos em alta resolução **não vão para o GitHub**: tudo o que está no repositório fica público, e quem baixasse a imagem grande poderia imprimir o próprio print. A pasta `img/originais` existe só no seu computador (o Git a ignora). Duas formas:
+
+- **Pedindo ao Claude:** mande a foto da obra e peça para gerar as imagens do site.
+- **No computador:** coloque a imagem em `img/originais`, rode `pip install pillow` (só da primeira vez) e `python tools/otimizar_imagens.py`. Depois envie para o GitHub só o que mudou em `img/obras` e `assets/imagens.js`.
+
+O site usa no máximo 1600 px de largura, o que fica ótimo na tela e fraco para imprimir.
 
 > O nome do arquivo vira o **id** da obra: em minúsculas, sem acentos e com hífens no lugar de espaços.
 > Exemplo: `Noite Branca.jpg` → id `noite-branca`.
@@ -78,7 +80,7 @@ Ficam no bloco `PRINTS` no início de `assets/obras.js` e valem para todas as ob
 
 ## Adicionar um esboço
 
-1. Envie a imagem para `img/originais`, como no caso das obras.
+1. Gere as imagens do site como no caso das obras.
 2. Em `assets/obras.js`, dentro de `const ESBOCOS = [ ]`, adicione:
 
 ```js
@@ -89,7 +91,7 @@ Com o campo `obra` preenchido, o esboço também aparece na página da obra rela
 
 ## Adicionar um livro
 
-1. Envie a capa e as ilustrações para `img/originais`, com nomes que comecem pelo livro, por exemplo `menino-voa-capa.jpg`, `menino-voa-01.jpg`, `menino-voa-02.jpg`...
+1. Gere as imagens da capa e das ilustrações como no caso das obras, com nomes que comecem pelo livro, por exemplo `menino-voa-capa.jpg`, `menino-voa-01.jpg`, `menino-voa-02.jpg`...
 2. Em `assets/obras.js`, dentro de `const LIVROS = [ ]`, copie o modelo que está logo acima da lista e preencha:
    - `capa`: o id da imagem da capa (`"menino-voa-capa"`);
    - `ilustracoes`: uma linha por imagem, `{ id: "menino-voa-01", legenda: "" }`, na ordem em que devem aparecer;
@@ -123,5 +125,5 @@ Em `SITE`, no início de `assets/obras.js`: `email`, `instagram` e `whatsapp`. C
 ## Dicas
 
 - **Errou alguma vírgula ou aspa?** Se a galeria sumir depois de uma edição, quase sempre é isso. Abra o commit no GitHub para ver o que mudou, ou desfaça a edição.
-- **Proteção das imagens:** o que você envia para `img/originais` fica público no repositório. Envie arquivos com uns 2000 px no lado maior, que dão ótima qualidade na tela, e guarde os arquivos em alta resolução fora do GitHub.
+- **Proteção das imagens:** nunca envie arquivos em alta resolução para o GitHub. Guarde-os no computador ou num drive particular.
 - **Rodar no computador:** abra o `index.html` no navegador. Para gerar as imagens localmente: `pip install pillow` e `python tools/otimizar_imagens.py`.
