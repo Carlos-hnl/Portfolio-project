@@ -13,7 +13,6 @@ Online: https://carloshnl.com.br/
 | `livros.html` | Livros ilustrados: lista e chamada para orçamentos de ilustração |
 | `livro.html?id=...` | Página de cada livro: capa, ficha, galeria de ilustrações e compra |
 | `venda.html` | À venda: originais, telas, prints e livros, com filtros |
-| `esbocos.html` | Esboços e processo |
 | `sobre.html` | Biografia, trajetória (exposições, formação, publicações) e perguntas frequentes |
 
 Todo o conteúdo fica em **`assets/obras.js`**. As páginas são montadas a partir dele.
@@ -77,19 +76,6 @@ Funcionam da mesma forma. O que muda é o texto em `tecnica`, como `"Óleo sobre
 ### Preços e tamanhos dos prints
 
 Ficam no bloco `PRINTS` no início de `assets/obras.js` e valem para todas as obras.
-
-## Adicionar um esboço
-
-1. Gere as imagens do site como no caso das obras.
-2. Em `assets/obras.js`, dentro de `const ESBOCOS = [ ]`, adicione:
-
-```js
-{ id: "estudo-maos", titulo: "Estudo de mãos", ano: "2025", tecnica: "Lápis sobre papel", nota: "", obra: "inalcancavel" },
-```
-
-Com o campo `obra` preenchido, o esboço também aparece na página da obra relacionada.
-
-**Vídeo de processo:** acrescente `video: true` ao esboço e coloque o vídeo em `videos/{id}.mp4`. Use vídeo curto, sem som (músicas têm direitos autorais) e com poucos MB; o Claude pode cortar e comprimir para você. A imagem com o mesmo id vira a capa.
 
 ## Adicionar um livro
 
