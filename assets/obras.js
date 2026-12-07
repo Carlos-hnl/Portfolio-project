@@ -475,7 +475,7 @@ const SOBRE = {
   faq: [
     {
       pergunta: "Como compro um print?",
-      resposta: "Abra a obra, escolha o tamanho e clique em \"Comprar print · Pix\". Preencha seus dados de entrega e, em seguida, aparece o Pix com o valor exato (QR code ou Copia e Cola). Se quiser, peça uma dedicatória no próprio formulário.",
+      resposta: "Abra a obra, escolha a opção (A4 ou A3, com ou sem moldura) e, se quiser, digite seu CEP para ver o frete na hora. Depois clique em \"Comprar print · Pix\". Preencha seus dados de entrega e, em seguida, aparece o Pix com o valor exato (QR code ou Copia e Cola). Se quiser, peça uma dedicatória no próprio formulário.",
     },
     {
       pergunta: "Quanto custam os prints e o frete?",

@@ -558,9 +558,9 @@ function paginaObra() {
       }
       const t = PRINTS.tamanhos[i];
       const preco = valorPrint(i, moldura);
-      const fixo = moldura ? null : freteFixo();
+      const freteMsg = uf ? freteCalculado({ uf, tamanho: i, moldura }) : undefined;
       const valor = preco
-        ? ` por ${reais(preco)}${fixo ? ` + ${reais(fixo)} de frete (total ${reais(preco + fixo)})` : ""}`
+        ? ` por ${reais(preco)}${typeof freteMsg === "number" ? ` + ${reais(freteMsg)} de frete para ${uf} (total ${reais(preco + freteMsg)})` : ""}`
         : "";
       const msg = `Olá! Quero o print de "${obra.titulo}" no tamanho ${t.nome} (${t.medida})${moldura ? ", com moldura," : ""}${valor}. Como faço o pagamento?`;
       pedirPrint.innerHTML = pedidosAtivos()

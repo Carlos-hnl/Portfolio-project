@@ -215,7 +215,7 @@ function paginaPedido() {
     if (form.botcheck.checked) return; // robô
 
     const c = total();
-    if (c.frete === undefined) return mostrarErro("Escolha o estado (UF) para calcular o frete.", form.uf);
+    if (c.frete === undefined) return mostrarErro("Informe o CEP ou o estado (UF) para calcular o frete.", form.uf);
     if (c.frete === null) {
       const msg = `Olá! Quero o print de "${obra.titulo}" (${c.rotulo}) × ${estado.quantidade}, para entrega em ${form.cidade.value.trim()}/${form.uf.value}. Qual fica o frete?`;
       erro.innerHTML = `O frete desse pedido para ${esc(form.uf.value)} é combinado por mensagem. Fale comigo:
