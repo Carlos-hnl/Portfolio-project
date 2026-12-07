@@ -75,12 +75,19 @@ function paginaPedido() {
   const estado = {
     tamanho: Math.min(Math.max(Number(params.get("tamanho")) || 0, 0), PRINTS.tamanhos.length - 1),
     quantidade: 1,
+    moldura: molduraAtiva() && params.get("moldura") === "1",
+    uf: "",
   };
+  // frete: número = valor; null = combinar por mensagem; undefined = falta o CEP
   const total = () => {
     const t = PRINTS.tamanhos[estado.tamanho];
-    const subtotal = t.valor * estado.quantidade;
-    return { t, subtotal, frete: PRINTS.frete || 0, total: subtotal + (PRINTS.frete || 0) };
+    const subtotal = valorPrint(estado.tamanho, estado.moldura) * estado.quantidade;
+    const frete = freteCalculado({ uf: estado.uf, tamanho: estado.tamanho, moldura: estado.moldura, quantidade: estado.quantidade });
+    const ok = typeof frete === "number";
+    return { t, rotulo: rotuloPrint(estado.tamanho, estado.moldura), subtotal, frete, total: ok ? subtotal + frete : null };
   };
+  const textoFrete = (f) =>
+    f === undefined ? "Informe o CEP" : f === null ? "A combinar" : f ? reais(f) : "Grátis";
 
   // Resumo (lado direito)
   const resumo = $("#resumo");
@@ -95,13 +102,25 @@ function paginaPedido() {
           <p class="nota">${esc(PRINTS.papel)}. ${esc(PRINTS.observacao)}</p>
         </div>
       </div>
+      ${molduraAtiva() ? `
+      <fieldset class="tamanhos">
+        <legend class="bloco-titulo">Acabamento</legend>
+        <label>
+          <input type="radio" name="acabamento" value="0" ${estado.moldura ? "" : "checked"}>
+          <span><strong>Só o print</strong></span>
+        </label>
+        <label>
+          <input type="radio" name="acabamento" value="1" ${estado.moldura ? "checked" : ""}>
+          <span><strong>Com moldura</strong> ${esc(PRINTS.moldura.descricao || "")}</span>
+        </label>
+      </fieldset>` : ""}
       <fieldset class="tamanhos">
         <legend class="bloco-titulo">Tamanho</legend>
         ${PRINTS.tamanhos.map((t, i) => `
           <label>
             <input type="radio" name="tamanho" value="${i}" ${i === estado.tamanho ? "checked" : ""}>
             <span><strong>${esc(t.nome)}</strong> ${esc(t.medida)}</span>
-            <em>${reais(t.valor)}</em>
+            <em>${reais(valorPrint(i, estado.moldura))}</em>
           </label>`).join("")}
       </fieldset>
       <div class="quantidade">
@@ -113,15 +132,19 @@ function paginaPedido() {
         </div>
       </div>
       <dl class="totais">
-        <div><dt>${estado.quantidade} × ${esc(c.t.nome)}</dt><dd>${reais(c.subtotal)}</dd></div>
-        <div><dt>Frete</dt><dd>${c.frete ? reais(c.frete) : "Grátis"}</dd></div>
-        <div class="total"><dt>Total</dt><dd>${reais(c.total)}</dd></div>
+        <div><dt>${estado.quantidade} × ${esc(c.rotulo)}</dt><dd>${reais(c.subtotal)}</dd></div>
+        <div><dt>Frete${estado.uf ? ` (${esc(estado.uf)})` : ""}</dt><dd>${textoFrete(c.frete)}</dd></div>
+        <div class="total"><dt>Total</dt><dd>${c.total === null ? "—" : reais(c.total)}</dd></div>
       </dl>
-      <p class="nota">Pagamento por Pix. O código aparece depois que você preencher os dados.</p>`;
+      <p class="nota">${c.frete === undefined ? "O frete é calculado pelo CEP de entrega. " : ""}${c.frete === null ? "O frete deste pedido para o seu estado é combinado por mensagem. " : ""}Pagamento por Pix. O código aparece depois que você preencher os dados.</p>`;
   };
   resumo.addEventListener("change", (e) => {
     if (e.target.name === "tamanho") {
       estado.tamanho = Number(e.target.value);
+      desenharResumo();
+    }
+    if (e.target.name === "acabamento") {
+      estado.moldura = e.target.value === "1";
       desenharResumo();
     }
   });
@@ -144,6 +167,11 @@ function paginaPedido() {
     if (e.target.checked) form.dedicatoria.focus();
   });
 
+  form.uf.addEventListener("change", () => {
+    estado.uf = form.uf.value;
+    desenharResumo();
+  });
+
   // CEP -> endereço (ViaCEP, serviço público e gratuito)
   form.cep.addEventListener("input", async () => {
     const cep = soDigitos(form.cep.value);
@@ -158,6 +186,8 @@ function paginaPedido() {
       form.bairro.value = dados.bairro || form.bairro.value;
       form.cidade.value = dados.localidade || form.cidade.value;
       form.uf.value = dados.uf || form.uf.value;
+      estado.uf = form.uf.value;
+      desenharResumo();
       status.textContent = "Endereço encontrado. Confira e preencha o número.";
       form.numero.focus();
     } catch {
@@ -192,17 +222,27 @@ function paginaPedido() {
     if (form.botcheck.checked) return; // robô
 
     const c = total();
+    if (c.frete === undefined) return mostrarErro("Escolha o estado (UF) para calcular o frete.", form.uf);
+    if (c.frete === null) {
+      const msg = `Olá! Quero o print de "${obra.titulo}" (${c.rotulo}) × ${estado.quantidade}, para entrega em ${form.cidade.value.trim()}/${form.uf.value}. Qual fica o frete?`;
+      erro.innerHTML = `O frete desse pedido para ${esc(form.uf.value)} é combinado por mensagem. Fale comigo:
+        <a href="${linkWhatsApp(msg)}" target="_blank" rel="noopener">WhatsApp</a> ·
+        <a href="${linkEmail(`Pedido: ${obra.titulo}`, msg)}">e-mail</a>`;
+      erro.hidden = false;
+      return;
+    }
     const numero = novoNumeroPedido();
     const endereco = `${form.rua.value.trim()}, ${form.numero.value.trim()}${form.complemento.value.trim() ? ` – ${form.complemento.value.trim()}` : ""} – ${form.bairro.value.trim()} – ${form.cidade.value.trim()}/${form.uf.value} – CEP ${form.cep.value}`;
 
     const dados = {
       access_key: SITE.formulario,
-      subject: `Novo pedido ${numero}: ${obra.titulo} (${c.t.nome}) × ${estado.quantidade} — ${reais(c.total)}`,
+      subject: `Novo pedido ${numero}: ${obra.titulo} (${c.rotulo}) × ${estado.quantidade} — ${reais(c.total)}`,
       from_name: `Site ${SITE.nome}`,
       replyto: form.email.value.trim(),
       "Pedido": numero,
       "Obra": obra.titulo,
       "Tamanho": `${c.t.nome} (${c.t.medida})`,
+      "Acabamento": estado.moldura ? "Com moldura" : "Só o print",
       "Quantidade": String(estado.quantidade),
       "Subtotal": reais(c.subtotal),
       "Frete": reais(c.frete),
@@ -233,7 +273,7 @@ function paginaPedido() {
     } catch {
       botao.disabled = false;
       botao.textContent = "Continuar para o pagamento";
-      const msg = `Olá! Tentei fazer o pedido ${numero} pelo site e deu erro: print de "${obra.titulo}", ${c.t.nome}, quantidade ${estado.quantidade}, total ${reais(c.total)}.`;
+      const msg = `Olá! Tentei fazer o pedido ${numero} pelo site e deu erro: print de "${obra.titulo}", ${c.rotulo}, quantidade ${estado.quantidade}, total ${reais(c.total)}.`;
       erro.innerHTML = `Não foi possível enviar o pedido agora. Tente de novo em instantes ou fale comigo:
         <a href="${linkWhatsApp(msg)}" target="_blank" rel="noopener">WhatsApp</a> ·
         <a href="${linkEmail(`Pedido ${numero}`, msg)}">e-mail</a>`;
@@ -261,7 +301,7 @@ function mostrarPagamento({ obra, c, quantidade, numero, email }) {
     qrSvg = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
   } catch { /* sem QR, o Copia e Cola continua funcionando */ }
 
-  const comprovante = `Olá! Paguei o pedido ${numero} (print de "${obra.titulo}", ${c.t.nome} × ${quantidade}, ${reais(c.total)}). Segue o comprovante.`;
+  const comprovante = `Olá! Paguei o pedido ${numero} (print de "${obra.titulo}", ${c.rotulo} × ${quantidade}, ${reais(c.total)}). Segue o comprovante.`;
 
   $("#passo-dados").hidden = true;
   $("#voltar").hidden = true;
@@ -276,7 +316,7 @@ function mostrarPagamento({ obra, c, quantidade, numero, email }) {
       <div class="pix-qr" aria-label="QR code do Pix">${qrSvg}</div>
       <div class="pix-info">
         <dl class="totais">
-          <div><dt>${quantidade} × ${esc(obra.titulo)} (${esc(c.t.nome)})</dt><dd>${reais(c.subtotal)}</dd></div>
+          <div><dt>${quantidade} × ${esc(obra.titulo)} (${esc(c.rotulo)})</dt><dd>${reais(c.subtotal)}</dd></div>
           <div><dt>Frete</dt><dd>${c.frete ? reais(c.frete) : "Grátis"}</dd></div>
           <div class="total"><dt>Total a pagar</dt><dd>${reais(c.total)}</dd></div>
         </dl>

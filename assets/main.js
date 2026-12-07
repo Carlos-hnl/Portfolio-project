@@ -57,8 +57,8 @@ function telefoneLegivel(numero = "") {
 function pedidosAtivos() {
   return Boolean(SITE.formulario && SITE.pix && SITE.pix.chave && SITE.pix.nome && SITE.pix.cidade);
 }
-const linkPedidoPrint = (obra, tamanho = 0) =>
-  `pedido.html?obra=${encodeURIComponent(obra.id)}&tamanho=${tamanho}`;
+const linkPedidoPrint = (obra, tamanho = 0, moldura = false) =>
+  `pedido.html?obra=${encodeURIComponent(obra.id)}&tamanho=${tamanho}${moldura ? "&moldura=1" : ""}`;
 
 // Par de botões: WhatsApp (principal) e e-mail
 function botoesPedido(assunto, mensagem, { secundario = false } = {}) {
@@ -89,7 +89,54 @@ const capaLivro = (livro) => livro.capa || (livro.ilustracoes && livro.ilustraco
 
 // Valores em reais -> "R$ 30"
 const reais = (n) => `R$ ${Number(n).toLocaleString("pt-BR")}`;
-const freteTexto = () => (PRINTS.frete ? `Frete fixo: ${reais(PRINTS.frete)} para qualquer tamanho.` : "");
+
+// ---------- Frete e moldura dos prints (configurados em PRINTS, obras.js) ----------
+const REGIOES = {
+  "RJ": ["RJ"],
+  "Sudeste": ["SP", "MG", "ES"],
+  "Sul": ["PR", "SC", "RS"],
+  "Centro-Oeste": ["DF", "GO", "MT", "MS"],
+  "Nordeste": ["AL", "BA", "CE", "MA", "PB", "PE", "PI", "RN", "SE"],
+  "Norte": ["AC", "AM", "AP", "PA", "RO", "RR", "TO"],
+};
+const regiaoDaUF = (uf) => Object.keys(REGIOES).find((r) => REGIOES[r].includes(uf));
+const molduraAtiva = () => Boolean(PRINTS.moldura && PRINTS.moldura.ativo);
+const valorPrint = (i, moldura = false) =>
+  moldura ? Number(PRINTS.moldura.valores[i]) || 0 : PRINTS.tamanhos[i].valor;
+const rotuloPrint = (i, moldura = false) => `${PRINTS.tamanhos[i].nome}${moldura ? " com moldura" : ""}`;
+
+function tabelaFrete(moldura, i) {
+  const f = PRINTS.frete;
+  if (typeof f === "number" || !f) return null;
+  return moldura ? (f.comMoldura || {})[PRINTS.tamanhos[i].nome] || {} : f.semMoldura || {};
+}
+// número = valor; null = combinar por mensagem; undefined = falta o estado
+function freteCalculado({ uf, tamanho, moldura, quantidade = 1 }) {
+  if (typeof PRINTS.frete === "number") return PRINTS.frete;
+  const regiao = regiaoDaUF(uf);
+  if (!regiao) return undefined;
+  const base = tabelaFrete(moldura, tamanho)[regiao];
+  if (base === null || base === undefined) return null;
+  const extra = Number(((PRINTS.frete.adicional || {})[moldura ? "comMoldura" : "semMoldura"]) || 0);
+  return base + extra * (quantidade - 1);
+}
+// Valor único quando o frete dos prints simples é igual no Brasil todo
+function freteFixo() {
+  if (typeof PRINTS.frete === "number") return PRINTS.frete;
+  const v = Object.values((PRINTS.frete || {}).semMoldura || {});
+  const extra = Number(((PRINTS.frete || {}).adicional || {}).semMoldura || 0);
+  return v.length && !extra && v.every((x) => x === v[0]) ? v[0] : null;
+}
+function freteMinimo() {
+  const v = Object.values((PRINTS.frete || {}).semMoldura || {}).filter((x) => typeof x === "number");
+  return v.length ? Math.min(...v) : null;
+}
+const freteTexto = () => {
+  const fixo = freteFixo();
+  if (fixo !== null) return fixo ? `Frete fixo: ${reais(fixo)} para qualquer tamanho.` : "Frete grátis.";
+  const min = freteMinimo();
+  return `Frete calculado pelo CEP${min !== null ? `, a partir de ${reais(min)}` : ""}.`;
+};
 
 // Preço que aparece no catálogo: o valor único, ou "a partir de" o menor
 function precoPrintInicial() {
@@ -377,7 +424,19 @@ function blocoVenda(obra) {
           <span class="status status-disponivel">Sob demanda</span>
         </div>
         <p class="nota">${esc(PRINTS.papel)}. ${esc(PRINTS.observacao)}</p>
-        <fieldset class="tamanhos">
+        ${molduraAtiva() ? `
+        <fieldset class="tamanhos acabamento">
+          <legend class="visualmente-oculto">Acabamento</legend>
+          <label>
+            <input type="radio" name="acabamento" value="0" checked>
+            <span><strong>Só o print</strong></span>
+          </label>
+          <label>
+            <input type="radio" name="acabamento" value="1">
+            <span><strong>Com moldura</strong> ${esc(PRINTS.moldura.descricao || "")}</span>
+          </label>
+        </fieldset>` : ""}
+        <fieldset class="tamanhos tamanhos-print">
           <legend class="visualmente-oculto">Tamanho do print</legend>
           ${PRINTS.tamanhos
             .map(
@@ -385,12 +444,12 @@ function blocoVenda(obra) {
             <label>
               <input type="radio" name="tamanho" value="${i}" ${i === 0 ? "checked" : ""}>
               <span><strong>${esc(t.nome)}</strong> ${esc(t.medida)}</span>
-              <em>${t.valor ? reais(t.valor) : "Sob consulta"}</em>
+              <em data-preco-tamanho="${i}">${t.valor ? reais(t.valor) : "Sob consulta"}</em>
             </label>`
             )
             .join("")}
         </fieldset>
-        ${PRINTS.frete ? `<p class="nota nota-frete">+ ${esc(freteTexto())}</p>` : ""}
+        <p class="nota nota-frete">+ ${esc(freteTexto())}</p>
         <div id="pedir-print"></div>
       </div>`);
   }
@@ -452,19 +511,28 @@ function paginaObra() {
   const pedirPrint = $("#pedir-print");
   if (pedirPrint) {
     const atualizar = () => {
-      const t = PRINTS.tamanhos[Number($('input[name="tamanho"]:checked').value)];
-      const valor = t.valor
-        ? ` por ${reais(t.valor)}${PRINTS.frete ? ` + ${reais(PRINTS.frete)} de frete (total ${reais(t.valor + PRINTS.frete)})` : ""}`
+      const i = Number($('input[name="tamanho"]:checked').value);
+      const acab = $('input[name="acabamento"]:checked');
+      const moldura = Boolean(acab && acab.value === "1");
+      $$("[data-preco-tamanho]").forEach((el) => {
+        const v = valorPrint(Number(el.dataset.precoTamanho), moldura);
+        el.textContent = v ? reais(v) : "Sob consulta";
+      });
+      const t = PRINTS.tamanhos[i];
+      const preco = valorPrint(i, moldura);
+      const fixo = moldura ? null : freteFixo();
+      const valor = preco
+        ? ` por ${reais(preco)}${fixo ? ` + ${reais(fixo)} de frete (total ${reais(preco + fixo)})` : ""}`
         : "";
-      const msg = `Olá! Quero o print de "${obra.titulo}" no tamanho ${t.nome} (${t.medida})${valor}. Como faço o pagamento?`;
+      const msg = `Olá! Quero o print de "${obra.titulo}" no tamanho ${t.nome} (${t.medida})${moldura ? ", com moldura," : ""}${valor}. Como faço o pagamento?`;
       pedirPrint.innerHTML = pedidosAtivos()
         ? `<div class="pedido-botoes">
-            <a class="botao" href="${linkPedidoPrint(obra, Number($('input[name="tamanho"]:checked').value))}">Comprar print · Pix</a>
+            <a class="botao" href="${linkPedidoPrint(obra, i, moldura)}">Comprar print · Pix</a>
             <a class="botao botao-linha" href="${linkWhatsApp(msg)}" target="_blank" rel="noopener">Dúvidas? Fale comigo</a>
           </div>`
         : botoesPedido(`Print: ${obra.titulo} (${t.nome})`, msg);
     };
-    $(".tamanhos").addEventListener("change", atualizar);
+    $("#print").addEventListener("change", atualizar);
     atualizar();
   }
 
@@ -574,7 +642,14 @@ function paginaVenda() {
       }
       if (temPrint(obra)) {
         linhas.push(`<li><span>Print</span><strong>${esc(precoPrintInicial())}</strong></li>`);
-        if (PRINTS.frete) linhas.push(`<li class="linha-frete"><span>Frete</span><span>+ ${reais(PRINTS.frete)}</span></li>`);
+        if (molduraAtiva()) {
+          const m = PRINTS.moldura.valores.filter((v) => v > 0);
+          if (m.length) linhas.push(`<li><span>Com moldura</span><strong>${m.length > 1 ? "a partir de " : ""}${reais(Math.min(...m))}</strong></li>`);
+        }
+        const fixo = freteFixo();
+        linhas.push(fixo !== null
+          ? `<li class="linha-frete"><span>Frete</span><span>${fixo ? `+ ${reais(fixo)}` : "Grátis"}</span></li>`
+          : `<li class="linha-frete"><span>Frete</span><span>pelo CEP</span></li>`);
       }
 
       return `

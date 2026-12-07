@@ -33,11 +33,33 @@ const SITE = {
 const PRINTS = {
   papel: "Papel couchê semibrilho 250 g/m²",
   observacao: "Assinados à mão.",
-  frete: 10,                        // frete fixo em reais, cobrado à parte (0 = sem frete)
   tamanhos: [
     { nome: "A4", medida: "21 × 29,7 cm", valor: 35 },   // valor em reais, sem o frete
     { nome: "A3", medida: "29,7 × 42 cm", valor: 45 },
   ],
+
+  // Print já emoldurado: preço na mesma ordem dos tamanhos (A4, A3).
+  // Deixe  ativo: false  até ter a foto e o frete dos quadros preenchido.
+  moldura: {
+    ativo: false,
+    valores: [70, 80],
+    descricao: "Moldura pronta para pendurar.",
+  },
+
+  // Frete por pedido, em reais, de acordo com a região do CEP.
+  // Regiões: RJ, Sudeste (SP, MG, ES), Sul, Centro-Oeste, Nordeste, Norte.
+  //   semMoldura: um valor por região, vale para A4 e A3.
+  //   comMoldura: um valor por região para cada tamanho.
+  //   null = frete combinado por mensagem para aquela região.
+  //   adicional: quanto soma cada peça a mais no mesmo pedido.
+  frete: {
+    semMoldura: { "RJ": 10, "Sudeste": 10, "Sul": 10, "Centro-Oeste": 10, "Nordeste": 10, "Norte": 10 },
+    comMoldura: {
+      A4: { "RJ": null, "Sudeste": null, "Sul": null, "Centro-Oeste": null, "Nordeste": null, "Norte": null },
+      A3: { "RJ": null, "Sudeste": null, "Sul": null, "Centro-Oeste": null, "Nordeste": null, "Norte": null },
+    },
+    adicional: { semMoldura: 0, comMoldura: 0 },
+  },
 };
 
 // ---------------- Categorias ----------------

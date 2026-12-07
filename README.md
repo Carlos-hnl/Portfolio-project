@@ -73,9 +73,14 @@ Quando uma obra for vendida, basta trocar `status: "disponivel"` por `status: "v
 
 Funcionam da mesma forma. O que muda é o texto em `tecnica`, como `"Óleo sobre tela"` ou `"Fotografia, impressão em fine art"`.
 
-### Preços e tamanhos dos prints
+### Preços, moldura e frete dos prints
 
 Ficam no bloco `PRINTS` no início de `assets/obras.js` e valem para todas as obras.
+
+- **Tamanhos:** nome, medida e valor do print simples.
+- **Moldura:** `valores` é o preço do print já emoldurado, na mesma ordem dos tamanhos. Com `ativo: false`, a opção não aparece no site.
+- **Frete:** um valor por região, descoberta pelo estado do CEP (RJ, Sudeste, Sul, Centro-Oeste, Nordeste, Norte). `semMoldura` vale para A4 e A3; `comMoldura` tem uma tabela para cada tamanho. `null` faz o site pedir para combinar o frete por mensagem naquela região. `adicional` soma um valor por peça a mais no mesmo pedido.
+- Para descobrir os valores, simule no Melhor Envio do seu CEP até uma capital de cada região, com as medidas e o peso da embalagem.
 
 ## Adicionar um livro
 
