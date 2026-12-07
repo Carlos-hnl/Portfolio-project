@@ -168,7 +168,7 @@ const OBRAS = [
     dimensoes: "A5",
     descricao: "",
     alt: "Homem de barba e cabelos soprados pelo vento, sentado de pernas cruzadas e abraçado a um violão, em traços arrastados como se o vento levasse tudo.",
-    venda: { original: { status: "", preco: "" }, prints: true },
+    venda: { original: { status: "", preco: "" }, prints: false },
   },
   {
     id: "rastro",
