@@ -2151,3 +2151,53 @@ h2 em {
   border-top: 1px solid var(--linha);
   font-size: 14px !important;
 }
+
+/* Calcular frete na página da obra */
+.calcular-frete {
+  margin: -4px 0 18px;
+}
+
+.calcular-frete label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+  margin-bottom: 8px;
+}
+
+.calcular-frete input {
+  width: 100%;
+  max-width: 180px;
+  background: transparent;
+  border: 1px solid var(--linha);
+  color: var(--texto);
+  font: 15px var(--sans);
+  padding: 10px 12px;
+  letter-spacing: 0.04em;
+}
+
+.calcular-frete input:focus {
+  outline: none;
+  border-color: var(--texto-2);
+}
+
+.calcular-frete-resultado {
+  font-size: 14px;
+  color: var(--texto-2);
+  margin-top: 8px;
+  min-height: 1em;
+}
+
+.calcular-frete-resultado:empty {
+  display: none;
+}
+
+.calcular-frete-resultado strong {
+  color: var(--texto);
+  font-weight: 500;
+}
+
+.erro-frete {
+  color: #d98b7a;
+}

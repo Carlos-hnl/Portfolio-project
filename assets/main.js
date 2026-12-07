@@ -57,8 +57,8 @@ function telefoneLegivel(numero = "") {
 function pedidosAtivos() {
   return Boolean(SITE.formulario && SITE.pix && SITE.pix.chave && SITE.pix.nome && SITE.pix.cidade);
 }
-const linkPedidoPrint = (obra, tamanho = 0, moldura = false) =>
-  `pedido.html?obra=${encodeURIComponent(obra.id)}&tamanho=${tamanho}${moldura ? "&moldura=1" : ""}`;
+const linkPedidoPrint = (obra, tamanho = 0, moldura = false, cep = "") =>
+  `pedido.html?obra=${encodeURIComponent(obra.id)}&tamanho=${tamanho}${moldura ? "&moldura=1" : ""}${cep ? `&cep=${cep}` : ""}`;
 
 // Par de botões: WhatsApp (principal) e e-mail
 function botoesPedido(assunto, mensagem, { secundario = false } = {}) {
@@ -104,6 +104,51 @@ const molduraAtiva = () => Boolean(PRINTS.moldura && PRINTS.moldura.ativo);
 const valorPrint = (i, moldura = false) =>
   moldura ? Number(PRINTS.moldura.valores[i]) || 0 : PRINTS.tamanhos[i].valor;
 const rotuloPrint = (i, moldura = false) => `${PRINTS.tamanhos[i].nome}${moldura ? " com moldura" : ""}`;
+
+// Opções de compra: A4, A3 e, com a moldura ativa, A4 e A3 com moldura
+const opcoesPrint = () => [
+  ...PRINTS.tamanhos.map((_, i) => ({ i, moldura: false })),
+  ...(molduraAtiva() ? PRINTS.tamanhos.map((_, i) => ({ i, moldura: true })) : []),
+];
+function opcoesPrintHTML(selTamanho = 0, selMoldura = false) {
+  return opcoesPrint()
+    .map(({ i, moldura }) => {
+      const t = PRINTS.tamanhos[i];
+      const v = valorPrint(i, moldura);
+      const marcado = i === selTamanho && moldura === selMoldura ? "checked" : "";
+      return `
+      <label>
+        <input type="radio" name="opcao" value="${i}-${moldura ? 1 : 0}" ${marcado}>
+        <span><strong>${esc(rotuloPrint(i, moldura))}</strong> ${esc(t.medida)}</span>
+        <em>${v ? reais(v) : "Sob consulta"}</em>
+      </label>`;
+    })
+    .join("");
+}
+const lerOpcao = (valor) => {
+  const [i, m] = String(valor).split("-");
+  return { tamanho: Number(i) || 0, moldura: m === "1" };
+};
+
+// Estado pelo CEP (faixas dos Correios), sem depender de serviço externo
+const FAIXAS_CEP = [
+  [1000, 19999, "SP"], [20000, 28999, "RJ"], [29000, 29999, "ES"], [30000, 39999, "MG"],
+  [40000, 48999, "BA"], [49000, 49999, "SE"], [50000, 56999, "PE"], [57000, 57999, "AL"],
+  [58000, 58999, "PB"], [59000, 59999, "RN"], [60000, 63999, "CE"], [64000, 64999, "PI"],
+  [65000, 65999, "MA"], [66000, 68899, "PA"], [68900, 68999, "AP"], [69000, 69299, "AM"],
+  [69300, 69399, "RR"], [69400, 69899, "AM"], [69900, 69999, "AC"], [70000, 72799, "DF"],
+  [72800, 72999, "GO"], [73000, 73699, "DF"], [73700, 76799, "GO"], [76800, 76999, "RO"],
+  [77000, 77999, "TO"], [78000, 78899, "MT"], [79000, 79999, "MS"], [80000, 87999, "PR"],
+  [88000, 89999, "SC"], [90000, 99999, "RS"],
+];
+function ufDoCEP(cep) {
+  const d = String(cep || "").replace(/\D/g, "");
+  if (d.length !== 8) return "";
+  const n = Number(d.slice(0, 5));
+  const f = FAIXAS_CEP.find(([a, b]) => n >= a && n <= b);
+  return f ? f[2] : "";
+}
+const mascaraCEP = (v) => String(v).replace(/\D/g, "").slice(0, 8).replace(/^(\d{5})(\d)/, "$1-$2");
 
 function tabelaFrete(moldura, i) {
   const f = PRINTS.frete;
@@ -424,32 +469,18 @@ function blocoVenda(obra) {
           <span class="status status-disponivel">Sob demanda</span>
         </div>
         <p class="nota">${esc(PRINTS.papel)}. ${esc(PRINTS.observacao)}</p>
-        ${molduraAtiva() ? `
-        <fieldset class="tamanhos acabamento">
-          <legend class="visualmente-oculto">Acabamento</legend>
-          <label>
-            <input type="radio" name="acabamento" value="0" checked>
-            <span><strong>Só o print</strong></span>
-          </label>
-          <label>
-            <input type="radio" name="acabamento" value="1">
-            <span><strong>Com moldura</strong> ${esc(PRINTS.moldura.descricao || "")}</span>
-          </label>
-        </fieldset>` : ""}
         <fieldset class="tamanhos tamanhos-print">
           <legend class="visualmente-oculto">Tamanho do print</legend>
-          ${PRINTS.tamanhos
-            .map(
-              (t, i) => `
-            <label>
-              <input type="radio" name="tamanho" value="${i}" ${i === 0 ? "checked" : ""}>
-              <span><strong>${esc(t.nome)}</strong> ${esc(t.medida)}</span>
-              <em data-preco-tamanho="${i}">${t.valor ? reais(t.valor) : "Sob consulta"}</em>
-            </label>`
-            )
-            .join("")}
+          ${opcoesPrintHTML()}
         </fieldset>
         <p class="nota nota-frete">+ ${esc(freteTexto())}</p>
+        <div class="calcular-frete">
+          <label for="cep-frete">Calcular frete</label>
+          <div class="calcular-frete-campo">
+            <input id="cep-frete" inputmode="numeric" autocomplete="postal-code" placeholder="Seu CEP" maxlength="9">
+          </div>
+          <p class="calcular-frete-resultado" id="frete-resultado" aria-live="polite"></p>
+        </div>
         <div id="pedir-print"></div>
       </div>`);
   }
@@ -510,14 +541,22 @@ function paginaObra() {
   $("#obra-venda").innerHTML = blocoVenda(obra);
   const pedirPrint = $("#pedir-print");
   if (pedirPrint) {
+    const campoCEP = $("#cep-frete");
+    const resultado = $("#frete-resultado");
     const atualizar = () => {
-      const i = Number($('input[name="tamanho"]:checked').value);
-      const acab = $('input[name="acabamento"]:checked');
-      const moldura = Boolean(acab && acab.value === "1");
-      $$("[data-preco-tamanho]").forEach((el) => {
-        const v = valorPrint(Number(el.dataset.precoTamanho), moldura);
-        el.textContent = v ? reais(v) : "Sob consulta";
-      });
+      const { tamanho: i, moldura } = lerOpcao($('input[name="opcao"]:checked').value);
+      const cep = campoCEP.value.replace(/\D/g, "");
+      const uf = ufDoCEP(cep);
+      const precoSel = valorPrint(i, moldura);
+      if (cep.length < 8) resultado.innerHTML = "";
+      else if (!uf) resultado.innerHTML = `<span class="erro-frete">CEP não encontrado. Confira os números.</span>`;
+      else {
+        const f = freteCalculado({ uf, tamanho: i, moldura });
+        resultado.innerHTML =
+          f === null
+            ? `Frete para ${uf}: a combinar por mensagem.`
+            : `Frete para ${uf}: <strong>${f ? reais(f) : "grátis"}</strong>${precoSel ? ` · Total <strong>${reais(precoSel + f)}</strong>` : ""}`;
+      }
       const t = PRINTS.tamanhos[i];
       const preco = valorPrint(i, moldura);
       const fixo = moldura ? null : freteFixo();
@@ -527,12 +566,16 @@ function paginaObra() {
       const msg = `Olá! Quero o print de "${obra.titulo}" no tamanho ${t.nome} (${t.medida})${moldura ? ", com moldura," : ""}${valor}. Como faço o pagamento?`;
       pedirPrint.innerHTML = pedidosAtivos()
         ? `<div class="pedido-botoes">
-            <a class="botao" href="${linkPedidoPrint(obra, i, moldura)}">Comprar print · Pix</a>
+            <a class="botao" href="${linkPedidoPrint(obra, i, moldura, uf ? cep : "")}">Comprar print · Pix</a>
             <a class="botao botao-linha" href="${linkWhatsApp(msg)}" target="_blank" rel="noopener">Dúvidas? Fale comigo</a>
           </div>`
         : botoesPedido(`Print: ${obra.titulo} (${t.nome})`, msg);
     };
     $("#print").addEventListener("change", atualizar);
+    campoCEP.addEventListener("input", () => {
+      campoCEP.value = mascaraCEP(campoCEP.value);
+      atualizar();
+    });
     atualizar();
   }
 

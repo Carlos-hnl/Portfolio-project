@@ -102,26 +102,9 @@ function paginaPedido() {
           <p class="nota">${esc(PRINTS.papel)}. ${esc(PRINTS.observacao)}</p>
         </div>
       </div>
-      ${molduraAtiva() ? `
       <fieldset class="tamanhos">
-        <legend class="bloco-titulo">Acabamento</legend>
-        <label>
-          <input type="radio" name="acabamento" value="0" ${estado.moldura ? "" : "checked"}>
-          <span><strong>Só o print</strong></span>
-        </label>
-        <label>
-          <input type="radio" name="acabamento" value="1" ${estado.moldura ? "checked" : ""}>
-          <span><strong>Com moldura</strong> ${esc(PRINTS.moldura.descricao || "")}</span>
-        </label>
-      </fieldset>` : ""}
-      <fieldset class="tamanhos">
-        <legend class="bloco-titulo">Tamanho</legend>
-        ${PRINTS.tamanhos.map((t, i) => `
-          <label>
-            <input type="radio" name="tamanho" value="${i}" ${i === estado.tamanho ? "checked" : ""}>
-            <span><strong>${esc(t.nome)}</strong> ${esc(t.medida)}</span>
-            <em>${reais(valorPrint(i, estado.moldura))}</em>
-          </label>`).join("")}
+        <legend class="bloco-titulo">Opção</legend>
+        ${opcoesPrintHTML(estado.tamanho, estado.moldura)}
       </fieldset>
       <div class="quantidade">
         <span class="bloco-titulo">Quantidade</span>
@@ -139,12 +122,8 @@ function paginaPedido() {
       <p class="nota">${c.frete === undefined ? "O frete é calculado pelo CEP de entrega. " : ""}${c.frete === null ? "O frete deste pedido para o seu estado é combinado por mensagem. " : ""}Pagamento por Pix. O código aparece depois que você preencher os dados.</p>`;
   };
   resumo.addEventListener("change", (e) => {
-    if (e.target.name === "tamanho") {
-      estado.tamanho = Number(e.target.value);
-      desenharResumo();
-    }
-    if (e.target.name === "acabamento") {
-      estado.moldura = e.target.value === "1";
+    if (e.target.name === "opcao") {
+      Object.assign(estado, lerOpcao(e.target.value));
       desenharResumo();
     }
   });
@@ -176,6 +155,13 @@ function paginaPedido() {
   form.cep.addEventListener("input", async () => {
     const cep = soDigitos(form.cep.value);
     if (cep.length !== 8) return;
+    // Estado pela faixa do CEP já calcula o frete, mesmo antes da busca do endereço
+    const ufFaixa = ufDoCEP(cep);
+    if (ufFaixa) {
+      form.uf.value = ufFaixa;
+      estado.uf = ufFaixa;
+      desenharResumo();
+    }
     const status = $("#cep-status");
     status.textContent = "Buscando endereço…";
     try {
@@ -194,6 +180,13 @@ function paginaPedido() {
       status.textContent = "Não encontrei esse CEP. Preencha o endereço à mão.";
     }
   });
+
+  // CEP já digitado na página da obra
+  const cepInicial = soDigitos(params.get("cep") || "");
+  if (cepInicial.length === 8) {
+    form.cep.value = mascaras.cep(cepInicial);
+    form.cep.dispatchEvent(new Event("input"));
+  }
 
   const erro = $("#erro-form");
   const mostrarErro = (msg, campo) => {
