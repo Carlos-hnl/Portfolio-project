@@ -179,8 +179,7 @@ function freteMinimo() {
 const freteTexto = () => {
   const fixo = freteFixo();
   if (fixo !== null) return fixo ? `Frete fixo: ${reais(fixo)} para qualquer tamanho.` : "Frete grátis.";
-  const min = freteMinimo();
-  return `Frete calculado pelo CEP${min !== null ? `, a partir de ${reais(min)}` : ""}.`;
+  return "Frete calculado pelo CEP.";
 };
 
 // Preço que aparece no catálogo: o valor único, ou "a partir de" o menor
