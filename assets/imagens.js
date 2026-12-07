@@ -1,6 +1,10 @@
 // Arquivo gerado automaticamente por tools/otimizar_imagens.py. Não edite à mão.
 // Largura e altura da miniatura de cada imagem, para a página não 'pular' ao carregar.
 const IMAGENS = {
+  "ao-vento-musica": [
+    800,
+    607
+  ],
   "artista": [
     800,
     800

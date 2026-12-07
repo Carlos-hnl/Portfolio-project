@@ -160,6 +160,17 @@ const OBRAS = [
     venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
+    id: "ao-vento-musica",
+    titulo: "Ao Vento, música.",
+    serie: "",
+    ano: "2024",
+    tecnica: "Grafite e tinta acrílica sobre papel",
+    dimensoes: "A5",
+    descricao: "",
+    alt: "Homem de barba e cabelos soprados pelo vento, sentado de pernas cruzadas e abraçado a um violão, em traços arrastados como se o vento levasse tudo.",
+    venda: { original: { status: "", preco: "" }, prints: true },
+  },
+  {
     id: "rastro",
     titulo: "Rastro",
     serie: "",
