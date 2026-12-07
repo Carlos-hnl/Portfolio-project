@@ -15,7 +15,7 @@ const IMAGENS = {
   ],
   "cerebro": [
     800,
-    777
+    778
   ],
   "contorcionismo-1": [
     800,
@@ -35,7 +35,7 @@ const IMAGENS = {
   ],
   "eles-funcionam": [
     800,
-    532
+    523
   ],
   "faminto": [
     600,
@@ -115,7 +115,7 @@ const IMAGENS = {
   ],
   "morto-vivo": [
     800,
-    434
+    432
   ],
   "portal": [
     564,
@@ -127,7 +127,7 @@ const IMAGENS = {
   ],
   "pula-pula": [
     800,
-    465
+    459
   ],
   "rastro": [
     575,
