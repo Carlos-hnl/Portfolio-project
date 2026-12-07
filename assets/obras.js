@@ -53,11 +53,11 @@ const PRINTS = {
   //   null = frete combinado por mensagem para aquela região.
   //   adicional: quanto soma cada peça a mais no mesmo pedido.
   frete: {
-    // Correios via Melhor Envio (com seguro), arredondado para cima. Norte: a combinar.
-    semMoldura: { "RJ": 12, "Sudeste": 22, "Sul": 24, "Centro-Oeste": 27, "Nordeste": 32, "Norte": null },
+    // Correios via Melhor Envio (com seguro), arredondado para cima.
+    semMoldura: { "RJ": 12, "Sudeste": 22, "Sul": 24, "Centro-Oeste": 27, "Nordeste": 32, "Norte": 32 },
     comMoldura: {
-      A4: { "RJ": 18, "Sudeste": 27, "Sul": 29, "Centro-Oeste": 32, "Nordeste": 38, "Norte": null },
-      A3: { "RJ": 20, "Sudeste": 32, "Sul": 34, "Centro-Oeste": 38, "Nordeste": 45, "Norte": null },
+      A4: { "RJ": 18, "Sudeste": 27, "Sul": 29, "Centro-Oeste": 32, "Nordeste": 38, "Norte": 38 },
+      A3: { "RJ": 20, "Sudeste": 32, "Sul": 34, "Centro-Oeste": 38, "Nordeste": 45, "Norte": 45 },
     },
     adicional: { semMoldura: 0, comMoldura: 0 },
   },
@@ -479,7 +479,7 @@ const SOBRE = {
     },
     {
       pergunta: "Quanto custam os prints e o frete?",
-      resposta: "A4 (21 × 29,7 cm) sai por R$ 35 e A3 (29,7 × 42 cm) por R$ 45. O frete é calculado pelo CEP na hora do pedido, por região: a partir de R$ 12 no estado do Rio, e é um valor só por pedido, para qualquer quantidade de prints. Para a região Norte, o frete é combinado por mensagem.",
+      resposta: "A4 (21 × 29,7 cm) sai por R$ 35 e A3 (29,7 × 42 cm) por R$ 45. O frete é calculado pelo CEP na hora do pedido, por região: a partir de R$ 12 no estado do Rio, e é um valor só por pedido, para qualquer quantidade de prints.",
     },
     {
       pergunta: "Como sei que o meu pedido foi confirmado?",
