@@ -479,7 +479,7 @@ const SOBRE = {
     },
     {
       pergunta: "Quanto custam os prints e o frete?",
-      resposta: "A4 (21 × 29,7 cm) sai por R$ 35 e A3 (29,7 × 42 cm) por R$ 45. O frete é calculado pelo CEP na hora do pedido, por região: a partir de R$ 12 no estado do Rio, e é um valor só por pedido, para qualquer quantidade de prints.",
+      resposta: "A4 (21 × 29,7 cm) sai por R$ 35 e A3 (29,7 × 42 cm) por R$ 45. Com moldura, A4 sai por R$ 70 e A3 por R$ 80. O frete é calculado pelo CEP, por região, e é um valor só por pedido, para qualquer quantidade de prints.",
     },
     {
       pergunta: "Como sei que o meu pedido foi confirmado?",
