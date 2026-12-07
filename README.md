@@ -120,3 +120,7 @@ Em `SITE`, no início de `assets/obras.js`: `email`, `instagram` e `whatsapp`. C
 - **Errou alguma vírgula ou aspa?** Se a galeria sumir depois de uma edição, quase sempre é isso. Abra o commit no GitHub para ver o que mudou, ou desfaça a edição.
 - **Proteção das imagens:** nunca envie arquivos em alta resolução para o GitHub. Guarde-os no computador ou num drive particular.
 - **Rodar no computador:** abra o `index.html` no navegador. Para gerar as imagens localmente: `pip install pillow` e `python tools/otimizar_imagens.py`.
+
+## Atualizar o cache dos navegadores
+
+Depois de mudar arquivos em `assets/` (CSS ou JS), rode `python3 tools/versao.py` antes do commit. Ele troca o `?v=` nas páginas e os visitantes recebem a versão nova na hora.
