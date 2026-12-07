@@ -39,9 +39,9 @@ const PRINTS = {
   ],
 
   // Print já emoldurado: preço na mesma ordem dos tamanhos (A4, A3).
-  // Deixe  ativo: false  até ter a foto e o frete dos quadros preenchido.
+  // ativo: false esconde a opção de moldura no site.
   moldura: {
-    ativo: false,
+    ativo: true,
     valores: [70, 80],
     descricao: "Moldura pronta para pendurar.",
   },
