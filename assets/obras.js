@@ -53,10 +53,11 @@ const PRINTS = {
   //   null = frete combinado por mensagem para aquela região.
   //   adicional: quanto soma cada peça a mais no mesmo pedido.
   frete: {
-    semMoldura: { "RJ": 10, "Sudeste": 10, "Sul": 10, "Centro-Oeste": 10, "Nordeste": 10, "Norte": 10 },
+    // Correios via Melhor Envio (com seguro), arredondado para cima. Norte: a combinar.
+    semMoldura: { "RJ": 12, "Sudeste": 22, "Sul": 24, "Centro-Oeste": 27, "Nordeste": 32, "Norte": null },
     comMoldura: {
-      A4: { "RJ": null, "Sudeste": null, "Sul": null, "Centro-Oeste": null, "Nordeste": null, "Norte": null },
-      A3: { "RJ": null, "Sudeste": null, "Sul": null, "Centro-Oeste": null, "Nordeste": null, "Norte": null },
+      A4: { "RJ": 18, "Sudeste": 27, "Sul": 29, "Centro-Oeste": 32, "Nordeste": 38, "Norte": null },
+      A3: { "RJ": 20, "Sudeste": 32, "Sul": 34, "Centro-Oeste": 38, "Nordeste": 45, "Norte": null },
     },
     adicional: { semMoldura: 0, comMoldura: 0 },
   },
@@ -478,7 +479,7 @@ const SOBRE = {
     },
     {
       pergunta: "Quanto custam os prints e o frete?",
-      resposta: "A4 (21 × 29,7 cm) sai por R$ 35 e A3 (29,7 × 42 cm) por R$ 45. O frete é fixo de R$ 10 por pedido, para qualquer quantidade de prints.",
+      resposta: "A4 (21 × 29,7 cm) sai por R$ 35 e A3 (29,7 × 42 cm) por R$ 45. O frete é calculado pelo CEP na hora do pedido, por região: a partir de R$ 12 no estado do Rio, e é um valor só por pedido, para qualquer quantidade de prints. Para a região Norte, o frete é combinado por mensagem.",
     },
     {
       pergunta: "Como sei que o meu pedido foi confirmado?",
@@ -494,7 +495,7 @@ const SOBRE = {
     },
     {
       pergunta: "Você envia para todo o Brasil?",
-      resposta: "Sim. Os prints vão pelos Correios com frete fixo; para originais, o envio é combinado de acordo com o seu endereço.",
+      resposta: "Sim. Os prints vão pelos Correios, com frete calculado pelo CEP no próprio pedido; para originais, o envio é combinado de acordo com o seu endereço. Em São Gonçalo e Niterói, dá para combinar entrega em mãos pela DM ou pelo WhatsApp.",
     },
     {
       pergunta: "Aceita encomendas e trabalhos de ilustração?",
