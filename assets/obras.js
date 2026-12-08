@@ -53,11 +53,11 @@ const PRINTS = {
   //   null = frete combinado por mensagem para aquela região.
   //   adicional: quanto soma cada peça a mais no mesmo pedido.
   frete: {
-    // Correios via Melhor Envio (com seguro), arredondado para cima.
-    semMoldura: { "RJ": 12, "Sudeste": 22, "Sul": 24, "Centro-Oeste": 27, "Nordeste": 32, "Norte": 32 },
+    // Valores das cotações do Melhor Envio (com seguro), arredondados para baixo em múltiplos de 5.
+    semMoldura: { "RJ": 10, "Sudeste": 20, "Sul": 20, "Centro-Oeste": 25, "Nordeste": 30, "Norte": 30 },
     comMoldura: {
-      A4: { "RJ": 18, "Sudeste": 27, "Sul": 29, "Centro-Oeste": 32, "Nordeste": 38, "Norte": 38 },
-      A3: { "RJ": 20, "Sudeste": 32, "Sul": 34, "Centro-Oeste": 38, "Nordeste": 45, "Norte": 45 },
+      A4: { "RJ": 15, "Sudeste": 25, "Sul": 25, "Centro-Oeste": 30, "Nordeste": 35, "Norte": 35 },
+      A3: { "RJ": 20, "Sudeste": 30, "Sul": 30, "Centro-Oeste": 35, "Nordeste": 40, "Norte": 40 },
     },
     adicional: { semMoldura: 0, comMoldura: 0 },
   },
