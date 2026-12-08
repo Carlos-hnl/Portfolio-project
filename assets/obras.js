@@ -506,7 +506,7 @@ const SOBRE = {
     },
     {
       pergunta: "Você envia para todo o Brasil?",
-      resposta: "Sim. Os prints vão pelos Correios, com frete calculado pelo CEP no próprio pedido; para originais, o envio é combinado de acordo com o seu endereço. Em São Gonçalo e Niterói, dá para combinar entrega em mãos pela DM ou pelo WhatsApp.",
+      resposta: "Sim. Os prints vão por transportadora, com rastreio e frete calculado pelo CEP no próprio pedido; para originais, o envio é combinado de acordo com o seu endereço. Em São Gonçalo e Niterói, dá para combinar entrega em mãos pela DM ou pelo WhatsApp.",
     },
     {
       pergunta: "Aceita encomendas e trabalhos de ilustração?",
