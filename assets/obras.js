@@ -160,6 +160,17 @@ const OBRAS = [
     venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
+    id: "etereo",
+    titulo: "Etéreo",
+    serie: "",
+    ano: "2023",
+    tecnica: "Grafite sobre papel",
+    dimensoes: "A5",
+    descricao: "",
+    alt: "Perfil de um homem idoso de olhos fechados à direita, sobre fundo negro; seu dedo estendido avança horizontalmente e dele pende uma pequena figura esquelética.",
+    venda: { original: { status: "", preco: "" }, prints: true },
+  },
+  {
     id: "boteco",
     titulo: "Boteco",
     serie: "",

@@ -45,6 +45,10 @@ const IMAGENS = {
     800,
     523
   ],
+  "etereo": [
+    800,
+    560
+  ],
   "faminto": [
     600,
     800
