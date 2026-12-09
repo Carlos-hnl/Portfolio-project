@@ -386,16 +386,15 @@ function paginaInicio() {
     : "";
 
   // Ordem da galeria: por afinidade visual (ORDEM_GALERIA, em obras.js) e,
-  // dentro de cada grupo, mais recentes primeiro; no mesmo ano vale a ordem de obras.js
+  // dentro de cada grupo, a ordem da lista OBRAS (curadoria)
   const ordem = typeof ORDEM_GALERIA !== "undefined" ? ORDEM_GALERIA : [];
   const grupoDe = (o) => {
     const chaves = [o.serie, o.categoria, !o.serie && !o.categoria && "desenhos"].filter(Boolean);
     const pos = chaves.map((c) => ordem.indexOf(c)).filter((p) => p >= 0);
     return pos.length ? Math.min(...pos) : ordem.length;
   };
-  const anoDe = (o) => parseInt(o.ano, 10) || 0;
   const porAno = OBRAS.map((o, i) => [o, i])
-    .sort(([a, ia], [b, ib]) => grupoDe(a) - grupoDe(b) || anoDe(b) - anoDe(a) || ia - ib)
+    .sort(([a, ia], [b, ib]) => grupoDe(a) - grupoDe(b) || ia - ib)
     .map(([o]) => o);
 
   $("#galeria").innerHTML = porAno.map(
@@ -412,7 +411,43 @@ function paginaInicio() {
     </a>`
   ).join("");
 
-  iniciarFiltros($("#filtros"), () => $$("#galeria .cartao"), "grupos");
+  // Distribui os cartões em colunas na ordem de leitura (linha a linha),
+  // para as primeiras obras da lista ficarem no topo de cada coluna.
+  const galeria = $("#galeria");
+  const cartoes = $$("#galeria .cartao");
+  let colunasAtuais = 0;
+  const arrumarGaleria = (forcar = false) => {
+    const largura = galeria.clientWidth;
+    const n = Math.max(1, Math.min(3, Math.floor((largura + 32) / (280 + 32))));
+    if (n === colunasAtuais && !forcar) return;
+    colunasAtuais = n;
+    const colunas = Array.from({ length: n }, () => {
+      const c = document.createElement("div");
+      c.className = "galeria-coluna";
+      return c;
+    });
+    const alturas = new Array(n).fill(0);
+    cartoes.forEach((cartao) => {
+      if (cartao.hidden) {
+        colunas[n - 1].appendChild(cartao);
+        return;
+      }
+      const img = cartao.querySelector("img");
+      const proporcao = img ? Number(img.getAttribute("height")) / Number(img.getAttribute("width")) || 1 : 1;
+      const i = alturas.indexOf(Math.min(...alturas));
+      colunas[i].appendChild(cartao);
+      alturas[i] += proporcao + 0.25; // 0,25 = legenda e espaçamento
+    });
+    galeria.replaceChildren(...colunas);
+  };
+  arrumarGaleria(true);
+  let espera;
+  window.addEventListener("resize", () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => arrumarGaleria(), 150);
+  });
+
+  iniciarFiltros($("#filtros"), () => cartoes, "grupos", () => arrumarGaleria(true));
 
   // Livros (só aparece quando houver algum cadastrado)
   if (typeof LIVROS !== "undefined" && LIVROS.length) {

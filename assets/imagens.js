@@ -13,10 +13,6 @@ const IMAGENS = {
     567,
     800
   ],
-  "brincando-de-voar": [
-    800,
-    800
-  ],
   "cama": [
     800,
     799
