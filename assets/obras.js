@@ -160,6 +160,17 @@ const OBRAS = [
     venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
+    id: "boteco",
+    titulo: "Boteco",
+    serie: "",
+    ano: "2023",
+    tecnica: "Grafite sobre papel",
+    dimensoes: "A5",
+    descricao: "",
+    alt: "Rosto enorme e furioso de um homem com cigarro atrás da orelha, a língua estendida sobre a mesa de um bar; sobre ela caminha uma pequena figura magra, entre um copo, papéis amassados e uma parede de tijolos.",
+    venda: { original: { status: "", preco: "" }, prints: true },
+  },
+  {
     id: "ao-vento-musica",
     titulo: "Ao Vento, música.",
     serie: "",

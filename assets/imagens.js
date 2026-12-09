@@ -9,6 +9,10 @@ const IMAGENS = {
     800,
     800
   ],
+  "boteco": [
+    567,
+    800
+  ],
   "brincando-de-voar": [
     800,
     800
