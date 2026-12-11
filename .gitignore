@@ -1,3 +1,5 @@
 # Arquivos em alta resolução ficam só no computador (não vão para o GitHub)
 img/originais/
 __pycache__/
+servidor/node_modules/
+servidor/.wrangler/

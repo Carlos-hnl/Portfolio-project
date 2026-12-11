@@ -165,6 +165,94 @@ function freteCalculado({ uf, tamanho, moldura, quantidade = 1 }) {
   const extra = Number(((PRINTS.frete.adicional || {})[moldura ? "comMoldura" : "semMoldura"]) || 0);
   return base + extra * (quantidade - 1);
 }
+// =============== Carrinho ===============
+// Guardado no navegador da pessoa (localStorage). Cada item:
+// { obra: "id", tamanho: 0, moldura: false, quantidade: 1 }
+const CHAVE_CARRINHO = "carloshnl-carrinho";
+const QTD_MAXIMA_ITEM = 10;
+const ITENS_MAXIMOS = 20;
+const chaveItem = (i) => `${i.obra}|${i.tamanho}|${i.moldura ? 1 : 0}`;
+function itemValido(i) {
+  const obra = i && obraPorId(i.obra);
+  return Boolean(
+    obra && temPrint(obra) &&
+    Number.isInteger(i.tamanho) && i.tamanho >= 0 && i.tamanho < PRINTS.tamanhos.length &&
+    (!i.moldura || molduraAtiva()) &&
+    Number.isInteger(i.quantidade) && i.quantidade >= 1
+  );
+}
+const carrinho = {
+  ler() {
+    try {
+      const v = JSON.parse(localStorage.getItem(CHAVE_CARRINHO) || "[]");
+      return Array.isArray(v)
+        ? v.filter(itemValido).map((i) => ({ ...i, moldura: Boolean(i.moldura), quantidade: Math.min(i.quantidade, QTD_MAXIMA_ITEM) }))
+        : [];
+    } catch {
+      return [];
+    }
+  },
+  salvar(itens) {
+    try {
+      localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(itens.slice(0, ITENS_MAXIMOS)));
+    } catch { /* navegador sem armazenamento: o carrinho dura só nesta página */ }
+    atualizarContadorCarrinho();
+  },
+  adicionar({ obra, tamanho = 0, moldura = false, quantidade = 1 }) {
+    const novo = { obra, tamanho: Number(tamanho), moldura: Boolean(moldura), quantidade };
+    if (!itemValido(novo)) return false;
+    const itens = carrinho.ler();
+    const existente = itens.find((i) => chaveItem(i) === chaveItem(novo));
+    if (existente) existente.quantidade = Math.min(existente.quantidade + quantidade, QTD_MAXIMA_ITEM);
+    else itens.push(novo);
+    carrinho.salvar(itens);
+    return true;
+  },
+  alterar(chave, delta) {
+    const itens = carrinho.ler();
+    const item = itens.find((i) => chaveItem(i) === chave);
+    if (item) item.quantidade = Math.min(Math.max(item.quantidade + delta, 1), QTD_MAXIMA_ITEM);
+    carrinho.salvar(itens);
+  },
+  remover(chave) {
+    carrinho.salvar(carrinho.ler().filter((i) => chaveItem(i) !== chave));
+  },
+  limpar() {
+    carrinho.salvar([]);
+  },
+  contar() {
+    return carrinho.ler().reduce((s, i) => s + i.quantidade, 0);
+  },
+};
+function atualizarContadorCarrinho() {
+  const link = $(".carrinho-link");
+  if (!link) return;
+  const n = carrinho.contar();
+  link.hidden = n === 0;
+  link.querySelector("span").textContent = n;
+  link.setAttribute("aria-label", `Carrinho, ${n} ${n === 1 ? "item" : "itens"}`);
+}
+// Frete do carrinho: um envio só. Vale a tabela do item mais caro de enviar,
+// e cada peça a mais soma o "adicional" do seu tipo (hoje R$ 0).
+// número = valor; null = combinar; undefined = falta o estado
+function freteCarrinho(uf, itens) {
+  if (!itens.length) return 0;
+  if (typeof PRINTS.frete === "number") return PRINTS.frete;
+  const regiao = regiaoDaUF(uf);
+  if (!regiao) return undefined;
+  const adicional = PRINTS.frete.adicional || {};
+  let base = -1, baseTipo = null, extras = 0;
+  for (const i of itens) {
+    const valor = tabelaFrete(i.moldura, i.tamanho)[regiao];
+    if (valor === null || valor === undefined) return null;
+    const tipo = i.moldura ? "comMoldura" : "semMoldura";
+    extras += Number(adicional[tipo] || 0) * i.quantidade;
+    if (valor > base) { base = valor; baseTipo = tipo; }
+  }
+  return base + extras - Number(adicional[baseTipo] || 0);
+}
+const subtotalCarrinho = (itens) => itens.reduce((s, i) => s + valorPrint(i.tamanho, i.moldura) * i.quantidade, 0);
+
 // Valor único quando o frete dos prints simples é igual no Brasil todo
 function freteFixo() {
   if (typeof PRINTS.frete === "number") return PRINTS.frete;
@@ -204,6 +292,7 @@ function montarTopo() {
     <a class="marca" href="./" aria-label="${esc(SITE.nome)}, início">
       <img src="img/logo-192.png" alt="" width="44" height="44">
     </a>
+    <a class="carrinho-link" href="pedido.html" hidden${ESTA_PAGINA === "pedido" ? ' aria-current="page"' : ""}>Carrinho <span>0</span></a>
     <button class="menu-botao" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" class="menu">
       ${links
@@ -227,6 +316,9 @@ function montarTopo() {
   });
   $$("a", menu).forEach((a) => a.addEventListener("click", fechar));
   document.addEventListener("keydown", (e) => e.key === "Escape" && fechar());
+  atualizarContadorCarrinho();
+  // Outra aba mudou o carrinho
+  window.addEventListener("storage", (e) => e.key === CHAVE_CARRINHO && atualizarContadorCarrinho());
 }
 
 function montarRodape() {
@@ -576,6 +668,7 @@ function paginaObra() {
   const pedirPrint = $("#pedir-print");
   if (pedirPrint) {
     const campoCEP = $("#cep-frete");
+    let cepEscolhido = "";
     const resultado = $("#frete-resultado");
     const atualizar = () => {
       const { tamanho: i, moldura } = lerOpcao($('input[name="opcao"]:checked').value);
@@ -598,14 +691,28 @@ function paginaObra() {
         ? ` por ${reais(preco)}${typeof freteMsg === "number" ? ` + ${reais(freteMsg)} de frete para ${uf} (total ${reais(preco + freteMsg)})` : ""}`
         : "";
       const msg = `Olá! Quero o print de "${obra.titulo}" no tamanho ${t.nome} (${t.medida})${moldura ? ", com moldura," : ""}${valor}. Como faço o pagamento?`;
+      if (uf) cepEscolhido = cep;
       pedirPrint.innerHTML = pedidosAtivos()
         ? `<div class="pedido-botoes">
-            <a class="botao" href="${linkPedidoPrint(obra, i, moldura, uf ? cep : "")}">Comprar print · Pix</a>
+            <button class="botao" type="button" id="adicionar-carrinho">Adicionar ao carrinho</button>
             <a class="botao botao-linha" href="${linkWhatsApp(msg)}" target="_blank" rel="noopener">Dúvidas? Fale comigo</a>
-          </div>`
+          </div>
+          <p class="carrinho-aviso" id="carrinho-aviso" role="status" hidden></p>`
         : botoesPedido(`Print: ${obra.titulo} (${t.nome})`, msg);
+      const adicionar = $("#adicionar-carrinho");
+      if (adicionar) {
+        adicionar.addEventListener("click", () => {
+          if (!carrinho.adicionar({ obra: obra.id, tamanho: i, moldura })) return;
+          const aviso = $("#carrinho-aviso");
+          const n = carrinho.contar();
+          aviso.innerHTML = `${esc(rotuloPrint(i, moldura))} adicionado ✓ · <a href="pedido.html${cepEscolhido ? `?cep=${cepEscolhido}` : ""}">Ver carrinho (${n})</a>`;
+          aviso.hidden = false;
+        });
+      }
     };
-    $("#print").addEventListener("change", atualizar);
+    // O campo de CEP já atualiza ao digitar; o "change" dele (ao sair do campo) redesenharia
+    // os botões no meio do clique e o clique se perderia
+    $("#print").addEventListener("change", (e) => e.target !== campoCEP && atualizar());
     campoCEP.addEventListener("input", () => {
       campoCEP.value = mascaraCEP(campoCEP.value);
       atualizar();
@@ -1016,6 +1123,33 @@ function protegerImagens() {
   });
 }
 
+// =============== Retorno do pagamento online (pedido-status.html) ===============
+// O Mercado Pago devolve a pessoa com ?status=approved|pending|in_process|rejected&external_reference=HNL...
+// A confirmação de verdade vem pelo aviso do Mercado Pago ao servidor; aqui é só a mensagem.
+function paginaStatus() {
+  const p = new URLSearchParams(location.search);
+  const traduzir = { aprovado: "approved", pendente: "pending", recusado: "rejected" };
+  const status = p.get("status") || p.get("collection_status") || traduzir[p.get("resultado")] || "";
+  const numero = (p.get("external_reference") || "").replace(/[^A-Z0-9]/gi, "").slice(0, 20);
+  const aprovado = status === "approved";
+  const pendente = ["pending", "in_process", "pendente"].includes(status);
+  if (aprovado || pendente) carrinho.limpar();
+  const msgAjuda = `Olá! Sobre o meu pedido ${numero || "pelo site"}:`;
+  const conteudo = aprovado
+    ? { rotulo: "Pagamento aprovado", titulo: "Obrigado pela compra!", texto: "O pagamento foi aprovado. Você recebe a confirmação por e-mail, e eu aviso pelo WhatsApp quando o pedido for enviado." }
+    : pendente
+    ? { rotulo: "Pagamento em análise", titulo: "Quase lá.", texto: "O pagamento ainda está sendo processado. Se você escolheu Pix ou boleto, conclua o pagamento pelo seu banco. Assim que for confirmado, você recebe um e-mail." }
+    : { rotulo: "Pagamento não concluído", titulo: "O pagamento não foi concluído.", texto: "Nenhum valor foi cobrado. Seu carrinho continua salvo: você pode tentar de novo com outro cartão ou escolher o Pix." };
+  $("#status").innerHTML = `
+    <p class="rotulo">${esc(conteudo.rotulo)}${numero ? ` · Pedido ${esc(numero)}` : ""}</p>
+    <h1>${esc(conteudo.titulo)}</h1>
+    <p class="pedido-intro">${esc(conteudo.texto)}</p>
+    ${aprovado || pendente
+      ? `<a class="botao" href="./">Voltar ao site</a>`
+      : `<a class="botao" href="pedido.html">Voltar ao carrinho</a>`}
+    <p class="nota">Dúvidas? <a href="${linkWhatsApp(msgAjuda)}" target="_blank" rel="noopener">Fale comigo pelo WhatsApp</a> ou <a href="${linkEmail(`Pedido ${numero}`, msgAjuda)}">por e-mail</a>.</p>`;
+}
+
 // =============== Início ===============
 
 protegerImagens();
@@ -1031,6 +1165,7 @@ preencherContatos();
   pedido: typeof paginaPedido === "function" ? paginaPedido : () => {},
   livro: paginaLivro,
   sobre: paginaSobre,
+  status: paginaStatus,
 }[ESTA_PAGINA] || (() => {}))();
 
 iniciarRevelar();

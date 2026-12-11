@@ -3,32 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pedido — Carlos HNL</title>
+  <title>Carrinho — Carlos HNL</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b0b0b">
 
   <link rel="icon" href="img/logo-192.png">
-  <link rel="stylesheet" href="assets/style.css?v=202612110038">
-  <script src="assets/obras.js?v=202612110038" defer></script>
-  <script src="assets/imagens.js?v=202612110038" defer></script>
-  <script src="assets/vendor/qrcode.js?v=202612110038" defer></script>
-  <script src="assets/pix.js?v=202612110038" defer></script>
-  <script src="assets/pedido.js?v=202612110038" defer></script>
-  <script src="assets/main.js?v=202612110038" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=202612111829">
+  <script src="assets/obras.js?v=202612111829" defer></script>
+  <script src="assets/imagens.js?v=202612111829" defer></script>
+  <script src="assets/vendor/qrcode.js?v=202612111829" defer></script>
+  <script src="assets/pix.js?v=202612111829" defer></script>
+  <script src="assets/pedido.js?v=202612111829" defer></script>
+  <script src="assets/main.js?v=202612111829" defer></script>
 </head>
 <body data-pagina="pedido">
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo"></header>
 
   <main id="conteudo" class="pagina-obra pedido">
-    <a class="voltar" id="voltar" href="venda.html">← Voltar</a>
+    <a class="voltar" id="voltar" href="venda.html">← Continuar escolhendo</a>
 
     <!-- Passo 1: formulário -->
     <div class="pedido-grade" id="passo-dados">
       <form class="pedido-form" id="form-pedido" novalidate>
         <p class="rotulo">Pedido</p>
         <h1>Seus dados para o envio</h1>
-        <p class="pedido-intro">Preencha para gerar o pagamento por Pix. Os dados vão direto para o artista e são usados só para entregar o seu pedido.</p>
+        <p class="pedido-intro">Os dados vão direto para o artista e são usados só para entregar o seu pedido.</p>
 
         <fieldset>
           <legend>Contato</legend>
@@ -97,6 +97,20 @@
           </div>
         </fieldset>
 
+        <fieldset id="bloco-pagamento" hidden>
+          <legend>Pagamento</legend>
+          <div class="formas-pagamento">
+            <label class="opcao">
+              <input type="radio" name="metodo" value="online" checked>
+              <span><strong>Cartão de crédito ou Pix</strong> pelo Mercado Pago, em ambiente seguro. Parcelamento no cartão.</span>
+            </label>
+            <label class="opcao">
+              <input type="radio" name="metodo" value="pix">
+              <span><strong>Pix direto</strong> para o artista, com QR code aqui na página.</span>
+            </label>
+          </div>
+        </fieldset>
+
         <label class="opcao consentimento">
           <input type="checkbox" name="consentimento" required>
           <span>Autorizo o uso dos meus dados para processar e entregar este pedido, como explicado na <a href="privacidade.html" target="_blank" rel="noopener">página de privacidade</a>.</span>
@@ -106,7 +120,7 @@
         <input type="checkbox" name="botcheck" class="visualmente-oculto" tabindex="-1" autocomplete="off">
 
         <p class="pedido-erro" id="erro-form" role="alert" hidden></p>
-        <button class="botao botao-grande" type="submit" id="enviar">Continuar para o pagamento</button>
+        <button class="botao botao-grande" type="submit" id="enviar">Gerar o Pix</button>
       </form>
 
       <aside class="pedido-resumo" id="resumo"></aside>
@@ -115,8 +129,9 @@
     <!-- Passo 2: pagamento -->
     <section class="pedido-pagamento" id="passo-pagamento" hidden></section>
 
-    <div class="nao-encontrada" id="nao-encontrada" hidden>
-      <h1>Produto não encontrado.</h1>
+    <div class="nao-encontrada" id="carrinho-vazio" hidden>
+      <h1>Seu carrinho está vazio.</h1>
+      <p>Escolha uma obra e o tamanho do print para começar.</p>
       <p><a class="botao" href="venda.html">Ver obras à venda</a></p>
     </div>
   </main>

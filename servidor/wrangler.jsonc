@@ -1,0 +1,12 @@
+{
+  // Worker de pagamento (Cloudflare). O código fica em src/index.js.
+  "name": "carloshnl-pagamentos",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "vars": {
+    "SITE_URL": "https://carloshnl.com.br"
+  }
+  // Segredos (não ficam aqui): MP_ACCESS_TOKEN e MP_WEBHOOK_SECRET,
+  // cadastrados no painel da Cloudflare em Settings > Variables and Secrets.
+}

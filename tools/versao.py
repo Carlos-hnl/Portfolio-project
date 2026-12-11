@@ -9,3 +9,6 @@ for html in raiz.glob("*.html"):
     if n != s:
         html.write_text(n, encoding="utf-8")
 print("versão", v)
+# O servidor de pagamento usa os mesmos preços: regenera o catálogo dele
+import subprocess
+subprocess.run(["node", str(raiz / "tools" / "gerar_catalogo.mjs")], check=False)

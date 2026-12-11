@@ -1,0 +1,8 @@
+{
+  "name": "carloshnl-pagamentos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "teste": "node teste.mjs"
+  }
+}

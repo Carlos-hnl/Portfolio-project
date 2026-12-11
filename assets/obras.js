@@ -21,6 +21,12 @@ const SITE = {
   // ---- Pedido online de prints (formulário + Pix) ----
   // Enquanto algum destes estiver vazio, os prints continuam com os botões de WhatsApp/e-mail.
   formulario: "8c8537e1-8983-4d36-bbd6-5bfee0e3141b", // chave de acesso do Web3Forms (web3forms.com), que envia os pedidos para o seu e-mail
+  // Pagamento por cartão/Pix pelo Mercado Pago, pelo servidor da pasta servidor/.
+  // ativo: false esconde a opção; para testar, abra pedido.html?testar-pagamento
+  pagamentoOnline: {
+    url: "https://carloshnl-pagamentos.carloshnl-art.workers.dev",
+    ativo: false,
+  },
   pix: {
     chave: "carloshnl.art@gmail.com", // sua chave Pix
     nome: "Carlos H Nascimento",    // nome do recebedor, como no banco (até 25 letras, sem acento)

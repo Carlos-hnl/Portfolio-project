@@ -124,3 +124,15 @@ Em `SITE`, no início de `assets/obras.js`: `email`, `instagram` e `whatsapp`. C
 ## Atualizar o cache dos navegadores
 
 Depois de mudar arquivos em `assets/` (CSS ou JS), rode `python3 tools/versao.py` antes do commit. Ele troca o `?v=` nas páginas e os visitantes recebem a versão nova na hora.
+
+## Carrinho e pagamento online
+
+- **Carrinho:** fica no navegador do cliente (`localStorage`). Código em `assets/main.js` (seção "Carrinho") e `assets/pedido.js`.
+- **Pix direto:** continua funcionando sem servidor (QR code gerado na página).
+- **Mercado Pago (cartão e Pix):** feito pelo servidor em `servidor/` (Cloudflare Worker `carloshnl-pagamentos`).
+  - `servidor/src/index.js`: rotas `/checkout` (cria a order) e `/webhook` (avisos do Mercado Pago).
+  - `servidor/src/catalogo.js`: preços e obras, **gerado** de `assets/obras.js` por `node tools/gerar_catalogo.mjs` (o `tools/versao.py` já roda).
+  - Testes locais: `cd servidor && node teste.mjs`.
+  - Segredos no painel da Cloudflare (Settings > Variables and Secrets): `MP_ACCESS_TOKEN` e, opcional, `MP_WEBHOOK_SECRET`.
+  - Liga e desliga em `assets/obras.js`, `SITE.pagamentoOnline.ativo`. Com `false`, a opção só aparece em `pedido.html?testar-pagamento`.
+- Retorno do pagamento: `pedido-status.html`.
