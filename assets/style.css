@@ -2220,29 +2220,34 @@ img {
 .carrinho-link {
   order: 3;
   margin-left: 28px;
-  font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
   color: var(--texto);
   text-decoration: none;
-  border: 1px solid var(--linha);
-  padding: 8px 12px;
-  white-space: nowrap;
 }
+.carrinho-link svg { display: block; }
 .carrinho-link span {
-  display: inline-block;
-  min-width: 1.4em;
-  text-align: center;
-  margin-left: 4px;
-  color: var(--fundo, #0b0b0b);
-  background: var(--texto);
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
   border-radius: 999px;
-  font-size: 11px;
-  letter-spacing: 0;
-  padding: 1px 5px;
+  background: var(--texto);
+  color: var(--fundo);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 17px;
+  text-align: center;
 }
-.carrinho-link:hover,
-.carrinho-link[aria-current="page"] { border-color: var(--texto-2); }
+.carrinho-link span[hidden] { display: none; }
+.carrinho-link:hover { color: #fff; }
+.carrinho-link[aria-current="page"] svg { stroke-width: 2; }
 
 .carrinho-aviso {
   margin-top: 12px;

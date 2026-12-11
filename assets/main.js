@@ -293,7 +293,10 @@ function montarTopo() {
     <a class="marca" href="./" aria-label="${esc(SITE.nome)}, início">
       <img src="img/logo-192.png" alt="" width="44" height="44">
     </a>
-    <a class="carrinho-link" href="pedido.html"${ESTA_PAGINA === "pedido" ? ' aria-current="page"' : ""}>Carrinho <span hidden>0</span></a>
+    <a class="carrinho-link" href="pedido.html"${ESTA_PAGINA === "pedido" ? ' aria-current="page"' : ""} aria-label="Carrinho">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg>
+      <span hidden>0</span>
+    </a>
     <button class="menu-botao" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" class="menu">
       ${links
