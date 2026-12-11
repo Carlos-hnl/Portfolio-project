@@ -52,9 +52,17 @@ function novoNumeroPedido() {
 
 // Pagamento online (Mercado Pago, pelo servidor em servidor/). Aparece quando
 // SITE.pagamentoOnline.ativo for true, ou em teste com ?testar-pagamento na URL.
+// O modo de teste fica lembrado na aba (sessionStorage) até ela ser fechada.
 function pagamentoOnlineDisponivel(params) {
   const p = SITE.pagamentoOnline;
-  return Boolean(p && p.url && (p.ativo || params.has("testar-pagamento")));
+  if (!p || !p.url) return false;
+  if (p.ativo) return true;
+  let teste = params.has("testar-pagamento");
+  try {
+    if (teste) sessionStorage.setItem("testar-pagamento", "1");
+    else teste = sessionStorage.getItem("testar-pagamento") === "1";
+  } catch { /* sem armazenamento: só com o parâmetro na URL */ }
+  return teste;
 }
 
 function paginaPedido() {
