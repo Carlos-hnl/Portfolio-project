@@ -2207,3 +2207,11 @@ h2 em {
 .erro-frete {
   color: #d98b7a;
 }
+
+/* Proteção leve das imagens: sem menu de toque longo no iPhone e sem arrastar */
+img {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}

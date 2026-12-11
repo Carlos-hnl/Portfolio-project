@@ -1003,8 +1003,22 @@ function paginaLivro() {
   });
 }
 
+// =============== Proteção leve das imagens ===============
+// Esconde o menu de "salvar imagem" (botão direito e toque longo) e impede
+// arrastar as imagens. Não impede print de tela; os arquivos em alta
+// resolução nunca ficam no site.
+function protegerImagens() {
+  document.addEventListener("contextmenu", (e) => {
+    if (e.target instanceof HTMLImageElement) e.preventDefault();
+  });
+  document.addEventListener("dragstart", (e) => {
+    if (e.target instanceof HTMLImageElement) e.preventDefault();
+  });
+}
+
 // =============== Início ===============
 
+protegerImagens();
 montarTopo();
 montarRodape();
 preencherContatos();
