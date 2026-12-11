@@ -141,6 +141,10 @@ const IMAGENS = {
     575,
     800
   ],
+  "soco-no-estomago": [
+    574,
+    800
+  ],
   "sombras-no-centro": [
     800,
     524

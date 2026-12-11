@@ -216,6 +216,17 @@ const OBRAS = [
     venda: { original: { status: "", preco: "" }, prints: true },
   },
   {
+    id: "soco-no-estomago",
+    titulo: "Soco no Estômago",
+    serie: "",
+    ano: "2026",
+    tecnica: "Grafite sobre papel",
+    dimensoes: "A5",
+    descricao: "",
+    alt: "Figura masculina magra e nua arremessada para trás no ar, com o tronco arqueado, os braços abertos e as pernas desencontradas, sobre fundo branco.",
+    venda: { original: { status: "", preco: "" }, prints: true },
+  },
+  {
     id: "contorcionismo-1",
     titulo: "Flagrante I",
     serie: "contorcionismo",
