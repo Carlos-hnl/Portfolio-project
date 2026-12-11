@@ -228,8 +228,9 @@ function atualizarContadorCarrinho() {
   const link = $(".carrinho-link");
   if (!link) return;
   const n = carrinho.contar();
-  link.hidden = n === 0;
-  link.querySelector("span").textContent = n;
+  const contador = link.querySelector("span");
+  contador.hidden = n === 0;
+  contador.textContent = n;
   link.setAttribute("aria-label", `Carrinho, ${n} ${n === 1 ? "item" : "itens"}`);
 }
 // Frete do carrinho: um envio só. Vale a tabela do item mais caro de enviar,
@@ -292,7 +293,7 @@ function montarTopo() {
     <a class="marca" href="./" aria-label="${esc(SITE.nome)}, início">
       <img src="img/logo-192.png" alt="" width="44" height="44">
     </a>
-    <a class="carrinho-link" href="pedido.html" hidden${ESTA_PAGINA === "pedido" ? ' aria-current="page"' : ""}>Carrinho <span>0</span></a>
+    <a class="carrinho-link" href="pedido.html"${ESTA_PAGINA === "pedido" ? ' aria-current="page"' : ""}>Carrinho <span hidden>0</span></a>
     <button class="menu-botao" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" class="menu">
       ${links
