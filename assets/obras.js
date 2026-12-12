@@ -320,7 +320,8 @@ const OBRAS = [
     descricao: "",
     alt: "Cama vista de cima, em tons de ocre e marrom, sobre um fundo verde-amarelado, com uma pequena figura agarrada à lateral.",
     fotos: [
-      { id: "cama-2", legenda: "Detalhe" },
+      { id: "cama-2", legenda: "A tela" },
+      { id: "cama-3", legenda: "Detalhe" },
     ],
     venda: { original: { status: "disponivel", preco: "R$ 500", observacao: "Frete a combinar." }, prints: false },
   },
