@@ -26,6 +26,9 @@ const SITE = {
   pagamentoOnline: {
     url: "https://carloshnl-pagamentos.carloshnl-art.workers.dev",
     ativo: true,
+    // Também oferecer o Pix direto (QR code na página, conferido à mão)?
+    // Com o pagamento online desligado, o Pix direto volta sozinho.
+    pixDireto: false,
   },
   pix: {
     chave: "carloshnl.art@gmail.com", // sua chave Pix
@@ -514,7 +517,7 @@ const SOBRE = {
   faq: [
     {
       pergunta: "Como compro um print?",
-      resposta: "Abra a obra, escolha a opção (A4 ou A3, com ou sem moldura) e, se quiser, digite seu CEP para ver o frete na hora. Depois clique em \"Adicionar ao carrinho\". Dá para juntar várias obras num pedido só. No carrinho, preencha seus dados de entrega e escolha como pagar: cartão de crédito (com parcelamento) ou Pix pelo Mercado Pago, ou Pix direto para o artista, com QR code na própria página. Se quiser, peça uma dedicatória no formulário.",
+      resposta: "Abra a obra, escolha a opção (A4 ou A3, com ou sem moldura) e, se quiser, digite seu CEP para ver o frete na hora. Depois clique em \"Adicionar ao carrinho\". Dá para juntar várias obras num pedido só. No carrinho, preencha seus dados de entrega e siga para o pagamento pelo Mercado Pago, com cartão de crédito (com parcelamento) ou Pix. Se quiser, peça uma dedicatória no formulário.",
     },
     {
       pergunta: "Quanto custam os prints e o frete?",
@@ -522,7 +525,7 @@ const SOBRE = {
     },
     {
       pergunta: "Como sei que o meu pedido foi confirmado?",
-      resposta: "Pagando pelo Mercado Pago, a confirmação é automática e aparece assim que o pagamento é aprovado. No Pix direto, envio a confirmação para o e-mail e o WhatsApp informados no pedido assim que o Pix for identificado. Quando o print for postado, você recebe o código de rastreio.",
+      resposta: "A confirmação é automática: aparece assim que o pagamento é aprovado pelo Mercado Pago, e o comprovante vai para o seu e-mail. Quando o print for postado, você recebe o código de rastreio.",
     },
     {
       pergunta: "Como compro um original?",

@@ -177,7 +177,13 @@ function paginaPedido() {
 
   // Forma de pagamento
   const blocoPagamento = $("#bloco-pagamento");
-  if (online) {
+  const soOnline = online && !SITE.pagamentoOnline.pixDireto;
+  if (soOnline) {
+    blocoPagamento.hidden = false;
+    $(".formas-pagamento", blocoPagamento).innerHTML = `
+      <p class="pagamento-unico">Pagamento seguro pelo <strong>Mercado Pago</strong>: cartão de crédito (com parcelamento) ou Pix. Na próxima tela você escolhe a forma.</p>`;
+    $("#enviar").textContent = "Continuar para o pagamento";
+  } else if (online) {
     blocoPagamento.hidden = false;
     const botaoTexto = () =>
       (form.metodo.value === "online" ? "Continuar para o pagamento" : "Gerar o Pix");
@@ -186,7 +192,7 @@ function paginaPedido() {
     });
     $("#enviar").textContent = botaoTexto();
   }
-  const metodo = () => (online && form.metodo.value === "online" ? "online" : "pix");
+  const metodo = () => (soOnline || (online && form.metodo.value === "online") ? "online" : "pix");
 
   form.uf.addEventListener("change", () => {
     estado.uf = form.uf.value;
