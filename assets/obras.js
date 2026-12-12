@@ -25,7 +25,7 @@ const SITE = {
   // ativo: false esconde a opção; para testar, abra pedido.html?testar-pagamento
   pagamentoOnline: {
     url: "https://carloshnl-pagamentos.carloshnl-art.workers.dev",
-    ativo: false,
+    ativo: true,
   },
   pix: {
     chave: "carloshnl.art@gmail.com", // sua chave Pix
@@ -514,7 +514,7 @@ const SOBRE = {
   faq: [
     {
       pergunta: "Como compro um print?",
-      resposta: "Abra a obra, escolha a opção (A4 ou A3, com ou sem moldura) e, se quiser, digite seu CEP para ver o frete na hora. Depois clique em \"Comprar print · Pix\". Preencha seus dados de entrega e, em seguida, aparece o Pix com o valor exato (QR code ou Copia e Cola). Se quiser, peça uma dedicatória no próprio formulário.",
+      resposta: "Abra a obra, escolha a opção (A4 ou A3, com ou sem moldura) e, se quiser, digite seu CEP para ver o frete na hora. Depois clique em \"Adicionar ao carrinho\". Dá para juntar várias obras num pedido só. No carrinho, preencha seus dados de entrega e escolha como pagar: cartão de crédito (com parcelamento) ou Pix pelo Mercado Pago, ou Pix direto para o artista, com QR code na própria página. Se quiser, peça uma dedicatória no formulário.",
     },
     {
       pergunta: "Quanto custam os prints e o frete?",
@@ -522,7 +522,7 @@ const SOBRE = {
     },
     {
       pergunta: "Como sei que o meu pedido foi confirmado?",
-      resposta: "Assim que o Pix for identificado, envio a confirmação para o e-mail e o WhatsApp informados no pedido. Quando o print for postado, você recebe o código de rastreio.",
+      resposta: "Pagando pelo Mercado Pago, a confirmação é automática e aparece assim que o pagamento é aprovado. No Pix direto, envio a confirmação para o e-mail e o WhatsApp informados no pedido assim que o Pix for identificado. Quando o print for postado, você recebe o código de rastreio.",
     },
     {
       pergunta: "Como compro um original?",
