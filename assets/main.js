@@ -44,6 +44,12 @@ const linkWhatsApp = (mensagem = "") =>
   `https://wa.me/${SITE.whatsapp}${mensagem ? `?text=${encodeURIComponent(mensagem)}` : ""}`;
 const linkEmail = (assunto, mensagem) =>
   `mailto:${SITE.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(mensagem)}`;
+// Conversa direta (DM) no Instagram
+const linkDM = () => `https://ig.me/m/${encodeURIComponent(SITE.instagram)}`;
+// "por e-mail ou pela DM do Instagram", com a mensagem já escrita no e-mail
+const contatoLinks = (assunto, mensagem) =>
+  `<a href="${linkEmail(assunto, mensagem)}">por e-mail</a>` +
+  (SITE.instagram ? ` ou <a href="${linkDM()}" target="_blank" rel="noopener">pela DM do Instagram</a>` : "");
 
 // Ícone de marca (arquivo em assets/icones), herda a cor do texto
 const icone = (nome) => `<span class="icone icone-${nome}" aria-hidden="true"></span>`;
@@ -61,10 +67,13 @@ function pedidosAtivos() {
 const linkPedidoPrint = (obra, tamanho = 0, moldura = false, cep = "") =>
   `pedido.html?obra=${encodeURIComponent(obra.id)}&tamanho=${tamanho}${moldura ? "&moldura=1" : ""}${cep ? `&cep=${cep}` : ""}`;
 
-// Par de botões: WhatsApp (principal) e e-mail
+// Par de botões: WhatsApp (principal) e e-mail; sem WhatsApp, e-mail (principal) e DM do Instagram
 function botoesPedido(assunto, mensagem, { secundario = false } = {}) {
   const email = `<a class="botao botao-linha" href="${linkEmail(assunto, mensagem)}">Pedir por e-mail</a>`;
-  if (!SITE.whatsapp) return `<div class="pedido-botoes">${email.replace("botao-linha", secundario ? "botao-linha" : "")}</div>`;
+  if (!SITE.whatsapp) {
+    const dm = SITE.instagram ? `<a class="botao botao-linha" href="${linkDM()}" target="_blank" rel="noopener">Chamar no Instagram</a>` : "";
+    return `<div class="pedido-botoes">${email.replace("botao botao-linha", secundario ? "botao botao-linha" : "botao")}${dm}</div>`;
+  }
   return `<div class="pedido-botoes">
     <a class="botao${secundario ? " botao-linha" : ""}" href="${linkWhatsApp(mensagem)}" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
     ${email}
@@ -700,7 +709,7 @@ function paginaObra() {
       pedirPrint.innerHTML = pedidosAtivos()
         ? `<div class="pedido-botoes">
             <button class="botao" type="button" id="adicionar-carrinho">Adicionar ao carrinho</button>
-            <a class="botao botao-linha" href="${linkWhatsApp(msg)}" target="_blank" rel="noopener">Dúvidas? Fale comigo</a>
+            <a class="botao botao-linha" href="${linkEmail(`Print: ${obra.titulo}`, msg)}">Dúvidas? Fale comigo</a>
           </div>
           <p class="carrinho-aviso" id="carrinho-aviso" role="status" hidden></p>`
         : botoesPedido(`Print: ${obra.titulo} (${t.nome})`, msg);
@@ -1141,7 +1150,7 @@ function paginaStatus() {
   if (aprovado || pendente) carrinho.limpar();
   const msgAjuda = `Olá! Sobre o meu pedido ${numero || "pelo site"}:`;
   const conteudo = aprovado
-    ? { rotulo: "Pagamento aprovado", titulo: "Obrigado pela compra!", texto: "O pagamento foi aprovado. Você recebe a confirmação por e-mail, e eu aviso pelo WhatsApp quando o pedido for enviado." }
+    ? { rotulo: "Pagamento aprovado", titulo: "Obrigado pela compra!", texto: "O pagamento foi aprovado. Você recebe a confirmação por e-mail, e eu aviso por e-mail quando o pedido for enviado, com o código de rastreio." }
     : pendente
     ? { rotulo: "Pagamento em análise", titulo: "Quase lá.", texto: "O pagamento ainda está sendo processado. Se você escolheu Pix ou boleto, conclua o pagamento pelo seu banco. Assim que for confirmado, você recebe um e-mail." }
     : { rotulo: "Pagamento não concluído", titulo: "O pagamento não foi concluído.", texto: "Nenhum valor foi cobrado. Seu carrinho continua salvo: você pode tentar de novo com outro cartão ou escolher o Pix." };
@@ -1152,7 +1161,7 @@ function paginaStatus() {
     ${aprovado || pendente
       ? `<a class="botao" href="./">Voltar ao site</a>`
       : `<a class="botao" href="pedido.html">Voltar ao carrinho</a>`}
-    <p class="nota">Dúvidas? <a href="${linkWhatsApp(msgAjuda)}" target="_blank" rel="noopener">Fale comigo pelo WhatsApp</a> ou <a href="${linkEmail(`Pedido ${numero}`, msgAjuda)}">por e-mail</a>.</p>`;
+    <p class="nota">Dúvidas? Fale comigo ${contatoLinks(`Pedido ${numero}`, msgAjuda)}.</p>`;
 }
 
 // =============== Início ===============

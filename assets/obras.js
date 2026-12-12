@@ -16,7 +16,7 @@ const SITE = {
   descricao: "Artista visual e ilustrador.",
   email: "carloshnl.art@gmail.com",
   instagram: "carlos_hnl",          // só o usuário, sem @
-  whatsapp: "5521988300006",        // só números: 55 (Brasil) + DDD + número
+  whatsapp: "",                     // só números: 55 (Brasil) + DDD + número; vazio = não aparece no site
 
   // ---- Pedido online de prints (formulário + Pix) ----
   // Enquanto algum destes estiver vazio, os prints continuam com os botões de WhatsApp/e-mail.
@@ -533,7 +533,7 @@ const SOBRE = {
     },
     {
       pergunta: "Como compro um original?",
-      resposta: "Os originais são peças únicas e o frete depende do tamanho e do endereço. Na página da obra, fale comigo pelo WhatsApp ou por e-mail: a mensagem já vai pronta, e eu respondo com o valor do frete e a forma de pagamento.",
+      resposta: "Os originais são peças únicas e o frete depende do tamanho e do endereço. Na página da obra, fale comigo por e-mail (a mensagem já vai pronta) ou pela DM do Instagram, e eu respondo com o valor do frete e a forma de pagamento.",
     },
     {
       pergunta: "Qual a diferença entre o original e o print?",
@@ -541,11 +541,11 @@ const SOBRE = {
     },
     {
       pergunta: "Você envia para todo o Brasil?",
-      resposta: "Sim. Os prints vão por transportadora, com rastreio e frete calculado pelo CEP no próprio pedido; para originais, o envio é combinado de acordo com o seu endereço. Em São Gonçalo e Niterói, dá para combinar entrega em mãos pela DM ou pelo WhatsApp.",
+      resposta: "Sim. Os prints vão por transportadora, com rastreio e frete calculado pelo CEP no próprio pedido; para originais, o envio é combinado de acordo com o seu endereço. Em São Gonçalo e Niterói, dá para combinar entrega em mãos pela DM do Instagram.",
     },
     {
       pergunta: "Aceita encomendas e trabalhos de ilustração?",
-      resposta: "Sim: retratos, ilustrações, capas de álbuns, capas de livros e livros ilustrados. Conte o que você imagina pelo WhatsApp ou e-mail e eu respondo com uma proposta de prazo e valor.",
+      resposta: "Sim: retratos, ilustrações, capas de álbuns, capas de livros e livros ilustrados. Conte o que você imagina por e-mail ou pela DM do Instagram e eu respondo com uma proposta de prazo e valor.",
     },
     {
       pergunta: "Posso usar as imagens do site?",

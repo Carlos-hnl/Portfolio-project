@@ -268,9 +268,8 @@ function paginaPedido() {
     if (c.frete === undefined) return mostrarErro("Informe o CEP ou o estado (UF) para calcular o frete.", form.uf);
     if (c.frete === null) {
       const msg = `Olá! Quero estes prints: ${lista.join(", ")}, para entrega em ${form.cidade.value.trim()}/${form.uf.value}. Qual fica o frete?`;
-      erro.innerHTML = `O frete desse pedido para ${esc(form.uf.value)} é combinado por mensagem. Fale comigo:
-        <a href="${linkWhatsApp(msg)}" target="_blank" rel="noopener">WhatsApp</a> ·
-        <a href="${linkEmail("Pedido de prints", msg)}">e-mail</a>`;
+      erro.innerHTML = `O frete desse pedido para ${esc(form.uf.value)} é combinado por mensagem. Fale comigo
+        ${contatoLinks("Pedido de prints", msg)}.`;
       erro.hidden = false;
       return;
     }
@@ -286,9 +285,8 @@ function paginaPedido() {
       botao.disabled = false;
       botao.textContent = textoOriginal;
       const msg = `Olá! Tentei fazer o pedido ${numero} pelo site e deu erro: ${lista.join(", ")}, total ${reais(c.total)}.`;
-      erro.innerHTML = `${esc(detalhe || "Não foi possível enviar o pedido agora.")} Tente de novo em instantes ou fale comigo:
-        <a href="${linkWhatsApp(msg)}" target="_blank" rel="noopener">WhatsApp</a> ·
-        <a href="${linkEmail(`Pedido ${numero}`, msg)}">e-mail</a>`;
+      erro.innerHTML = `${esc(detalhe || "Não foi possível enviar o pedido agora.")} Tente de novo em instantes ou fale comigo
+        ${contatoLinks(`Pedido ${numero}`, msg)}.`;
       erro.hidden = false;
     };
 
@@ -403,9 +401,9 @@ function mostrarPagamento({ c, lista, numero, email }) {
         <ol class="pix-passos">
           <li>No app do seu banco, escolha <strong>Pix</strong> e depois <strong>Ler QR code</strong> ou <strong>Pix Copia e Cola</strong>.</li>
           <li>Confira o valor de <strong>${reais(c.total)}</strong> e o nome do recebedor, <strong>${esc(SITE.pix.nome)}</strong>.</li>
-          <li>Depois de pagar, você recebe a confirmação no e-mail <strong>${esc(email)}</strong> e no WhatsApp informado.</li>
+          <li>Depois de pagar, você recebe a confirmação no e-mail <strong>${esc(email)}</strong>.</li>
         </ol>
-        <p class="nota">Quer agilizar? <a href="${linkWhatsApp(comprovante)}" target="_blank" rel="noopener">Mande o comprovante pelo WhatsApp</a> ou <a href="${linkEmail(`Comprovante do pedido ${numero}`, comprovante)}">por e-mail</a>.</p>
+        <p class="nota">Quer agilizar? Mande o comprovante ${contatoLinks(`Comprovante do pedido ${numero}`, comprovante)}.</p>
       </div>
     </div>`;
 
