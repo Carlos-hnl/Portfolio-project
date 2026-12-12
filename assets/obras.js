@@ -13,7 +13,7 @@
 // ---------------- Contato e informações gerais ----------------
 const SITE = {
   nome: "Carlos HNL",
-  descricao: "Artista visual em constante experimentação.",
+  descricao: "Artista visual e ilustrador.",
   email: "carloshnl.art@gmail.com",
   instagram: "carlos_hnl",          // só o usuário, sem @
   whatsapp: "5521988300006",        // só números: 55 (Brasil) + DDD + número
