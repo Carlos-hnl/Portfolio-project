@@ -1,10 +1,17 @@
 // Testes locais do servidor, sem internet: o Mercado Pago é simulado.
 // Rode: node teste.mjs
 import assert from "node:assert/strict";
-import worker, { freteCarrinho, validarItens, assinaturaValida } from "./src/index.js";
+import worker, { freteCarrinho, validarItens, assinaturaValida, montarEmailPagamento, pagamentoAprovado } from "./src/index.js";
 
 let enviado = null;
+const emails = [];
+let statusOrder = "processed";
 globalThis.fetch = async (url, opts = {}) => {
+  if (String(url) === "https://api.resend.com/emails") {
+    assert.match(opts.headers.Authorization, /^Bearer re_teste/);
+    emails.push({ corpo: JSON.parse(opts.body), chave: opts.headers["Idempotency-Key"] });
+    return new Response(JSON.stringify({ id: "email1" }), { status: 200 });
+  }
   if (String(url).endsWith("/v1/orders") && opts.method === "POST") {
     enviado = JSON.parse(opts.body);
     assert.match(opts.headers.Authorization, /^Bearer TESTE/);
@@ -12,7 +19,12 @@ globalThis.fetch = async (url, opts = {}) => {
     return new Response(JSON.stringify({ id: "ORDTST1", checkout_url: "https://www.mercadopago.com.br/checkout/v1/redirect?x=1" }), { status: 201 });
   }
   if (String(url).includes("/v1/orders/ORDTST1")) {
-    return new Response(JSON.stringify({ id: "ORDTST1", external_reference: "HNLABC234", status: "processed", total_amount: "80.00" }));
+    return new Response(JSON.stringify({
+      id: "ORDTST1", external_reference: "HNLABC234", status: statusOrder, status_detail: statusOrder === "processed" ? "accredited" : "waiting_payment",
+      total_amount: "90.00", total_paid_amount: "90.00", payer: { email: "maria@exemplo.com" },
+      items: [{ title: "Print A3 com moldura · Rastro", unit_price: "80.00", quantity: 1 }, { title: "Frete (RJ)", unit_price: "10.00", quantity: 1 }],
+      transactions: { payments: [{ id: "PAY1", status: "processed", payment_method: { id: "master", type: "credit_card", installments: 3 } }] },
+    }));
   }
   throw new Error("fetch inesperado " + url);
 };
@@ -82,5 +94,37 @@ r = await worker.fetch(new Request("https://w.dev/webhook?data.id=ORDTST1&type=o
   method: "POST", headers: { "x-signature": `ts=${ts},v1=${"0".repeat(64)}`, "x-request-id": "req-1" }, body: "{}",
 }), { ...env, MP_WEBHOOK_SECRET: segredo });
 assert.equal(r.status, 401);
+
+// e-mail "pedido pago"
+const envEmail = { ...env, MP_WEBHOOK_SECRET: segredo, RESEND_API_KEY: "re_teste", EMAIL_AVISO: "carloshnl.art@gmail.com" };
+const aviso = (acao) => worker.fetch(new Request("https://w.dev/webhook?data.id=ORDTST1&type=order", {
+  method: "POST", headers: { "x-signature": `ts=${ts},v1=${v1}`, "x-request-id": "req-1" },
+  body: JSON.stringify({ type: "order", action: acao, data: { id: "ORDTST1" } }),
+}), envEmail);
+assert.equal((await aviso("order.processed")).status, 200);
+assert.equal(emails.length, 1);
+assert.equal(emails[0].corpo.to[0], "carloshnl.art@gmail.com");
+assert.equal(emails[0].corpo.subject, "Pedido HNLABC234 pago ✓ — R$ 90,00");
+assert.equal(emails[0].chave, "pago-ORDTST1");
+assert.match(emails[0].corpo.text, /1 × Print A3 com moldura · Rastro — R\$ 80,00/);
+assert.match(emails[0].corpo.text, /cartão de crédito em 3x/);
+console.log(emails[0].corpo.text);
+// outro tipo de aviso da mesma order: não manda de novo
+await aviso("order.updated");
+assert.equal(emails.length, 1);
+// pendente (Pix aguardando): não manda
+statusOrder = "action_required";
+await aviso("order.processed");
+assert.equal(emails.length, 1);
+// sem chave do Resend: não quebra
+statusOrder = "processed";
+r = await worker.fetch(new Request("https://w.dev/webhook?data.id=ORDTST1&type=order", {
+  method: "POST", headers: { "x-signature": `ts=${ts},v1=${v1}`, "x-request-id": "req-1" },
+  body: JSON.stringify({ type: "order", action: "order.processed", data: { id: "ORDTST1" } }),
+}), { ...env, MP_WEBHOOK_SECRET: segredo });
+assert.equal(r.status, 200);
+assert.equal(pagamentoAprovado({ status: "processed", status_detail: "accredited" }), true);
+assert.equal(pagamentoAprovado({ status: "processed", status_detail: "partially_refunded" }), false);
+assert.match(montarEmailPagamento({ external_reference: "<x>", items: [] }).html, /&lt;x&gt;/);
 
 console.log("todos os testes passaram");

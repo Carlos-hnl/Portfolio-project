@@ -5,8 +5,10 @@
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
   "vars": {
-    "SITE_URL": "https://carloshnl.com.br"
+    "SITE_URL": "https://carloshnl.com.br",
+    // Para onde vai o e-mail "pedido pago" (e-mail da conta do Resend)
+    "EMAIL_AVISO": "carloshnl.art@gmail.com"
   }
-  // Segredos (não ficam aqui): MP_ACCESS_TOKEN e MP_WEBHOOK_SECRET,
+  // Segredos (não ficam aqui): MP_ACCESS_TOKEN, MP_WEBHOOK_SECRET e RESEND_API_KEY,
   // cadastrados no painel da Cloudflare em Settings > Variables and Secrets.
 }

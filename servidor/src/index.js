@@ -11,6 +11,9 @@
   Segredos (Cloudflare > Worker > Settings > Variables and Secrets):
     MP_ACCESS_TOKEN     Access Token do Mercado Pago (de teste ou de produção)
     MP_WEBHOOK_SECRET   "Assinatura secreta" dos Webhooks no painel do Mercado Pago (opcional)
+    RESEND_API_KEY      chave do Resend, para o e-mail "pedido pago" (opcional)
+  Variável (wrangler.jsonc): EMAIL_AVISO, para onde vai o e-mail "pedido pago"
+  (precisa ser o e-mail da conta do Resend enquanto não houver domínio verificado).
 */
 import { CATALOGO } from "./catalogo.js";
 
@@ -229,8 +232,78 @@ async function webhook(request, env) {
       total: order.total_amount,
       pago: order.total_paid_amount,
     }));
+    // Pagamento aprovado: e-mail para o artista. Só no aviso "order.processed",
+    // para não mandar repetido quando o Mercado Pago avisa outras mudanças.
+    const acao = corpo.action || "";
+    if (pagamentoAprovado(order) && (!acao || acao === "order.processed")) {
+      await avisarPagamento(order, env).catch((e) => console.error("e-mail de pagamento falhou", String(e)));
+    }
   }
   return new Response("ok", { status: 200 });
+}
+
+export const pagamentoAprovado = (order) =>
+  order && order.status === "processed" && (!order.status_detail || order.status_detail === "accredited");
+
+const MEIOS = { pix: "Pix", credit_card: "cartão de crédito", debit_card: "cartão de débito", ticket: "boleto", account_money: "saldo Mercado Pago" };
+const reais = (v) => `R$ ${Number(v || 0).toFixed(2).replace(".", ",")}`;
+const escHTML = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+export function montarEmailPagamento(order) {
+  const numero = order.external_reference || order.id;
+  const pagamento = (((order.transactions || {}).payments) || [])[0] || {};
+  const meio = pagamento.payment_method || {};
+  const nomeMeio = MEIOS[meio.type] || MEIOS[meio.id] || meio.id || "—";
+  const parcelas = Number(pagamento.installments || (meio.installments ?? 1));
+  const linhas = (order.items || []).map((i) => `${i.quantity} × ${i.title} — ${reais(Number(i.unit_price) * i.quantity)}`);
+  const total = order.total_paid_amount || order.total_amount;
+  const assunto = `Pedido ${numero} pago ✓ — ${reais(total)}`;
+  const texto = [
+    `O pedido ${numero} foi pago pelo Mercado Pago.`,
+    "",
+    ...linhas,
+    "",
+    `Total pago: ${reais(total)}`,
+    `Forma: ${nomeMeio}${parcelas > 1 ? ` em ${parcelas}x` : ""}`,
+    `E-mail do comprador: ${(order.payer || {}).email || "—"}`,
+    "",
+    `O endereço de entrega está no e-mail "Novo pedido ${numero}", enviado pelo site.`,
+  ].join("\n");
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#111">
+  <p><strong>O pedido ${escHTML(numero)} foi pago pelo Mercado Pago.</strong></p>
+  <ul>${linhas.map((l) => `<li>${escHTML(l)}</li>`).join("")}</ul>
+  <p>Total pago: <strong>${escHTML(reais(total))}</strong><br>
+  Forma: ${escHTML(nomeMeio)}${parcelas > 1 ? ` em ${parcelas}x` : ""}<br>
+  E-mail do comprador: ${escHTML((order.payer || {}).email || "—")}</p>
+  <p style="color:#555">O endereço de entrega está no e-mail "Novo pedido ${escHTML(numero)}", enviado pelo site.</p>
+</div>`;
+  return { assunto, texto, html };
+}
+
+async function avisarPagamento(order, env) {
+  if (!env.RESEND_API_KEY || !env.EMAIL_AVISO) {
+    console.log("e-mail de pagamento não configurado (RESEND_API_KEY / EMAIL_AVISO)");
+    return;
+  }
+  const { assunto, texto, html } = montarEmailPagamento(order);
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+      // O mesmo aviso repetido pelo Mercado Pago não gera e-mail duplicado
+      "Idempotency-Key": `pago-${order.id}`,
+    },
+    body: JSON.stringify({
+      from: env.EMAIL_REMETENTE || "Site Carlos HNL <onboarding@resend.dev>",
+      to: [env.EMAIL_AVISO],
+      subject: assunto,
+      text: texto,
+      html,
+    }),
+  });
+  if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 300)}`);
+  console.log("e-mail de pagamento enviado", order.external_reference);
 }
 
 export default {
