@@ -319,6 +319,9 @@ const OBRAS = [
     dimensoes: "50 x 50 cm",
     descricao: "",
     alt: "Cama vista de cima, em tons de ocre e marrom, sobre um fundo verde-amarelado, com uma pequena figura agarrada à lateral.",
+    fotos: [
+      { id: "cama-2", legenda: "Detalhe" },
+    ],
     venda: { original: { status: "disponivel", preco: "R$ 500", observacao: "Frete a combinar." }, prints: false },
   },
   {
