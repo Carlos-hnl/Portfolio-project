@@ -15,6 +15,7 @@ O "id" usado em assets/obras.js é o nome do arquivo simplificado:
 minúsculas, sem acentos e com hífens no lugar de espaços ("minha-obra").
 """
 
+import hashlib
 import json
 import re
 import unicodedata
@@ -58,11 +59,20 @@ def escrever_lista() -> None:
     """Grava assets/imagens.js: { id: [largura, altura] } da miniatura de cada imagem."""
     medidas = {}
     for miniatura in sorted(SAIDA.glob("*-800.webp")):
+        id_ = miniatura.name[: -len("-800.webp")]
+        # impressão digital dos arquivos: muda quando a imagem muda, e o site
+        # usa isso no endereço (?v=) para o navegador não mostrar a versão antiga
+        digital = hashlib.md5()
+        for t in TAMANHOS:
+            arquivo = SAIDA / f"{id_}-{t}.webp"
+            if arquivo.exists():
+                digital.update(arquivo.read_bytes())
         with Image.open(miniatura) as im:
-            medidas[miniatura.name[: -len("-800.webp")]] = list(im.size)
+            medidas[id_] = [*im.size, digital.hexdigest()[:8]]
     texto = (
         "// Arquivo gerado automaticamente por tools/otimizar_imagens.py. Não edite à mão.\n"
-        "// Largura e altura da miniatura de cada imagem, para a página não 'pular' ao carregar.\n"
+        "// Largura e altura da miniatura de cada imagem (para a página não 'pular' ao carregar)\n"
+        "// e uma impressão digital usada para o navegador baixar de novo quando a imagem muda.\n"
         f"const IMAGENS = {json.dumps(medidas, indent=2, ensure_ascii=False)};\n"
     )
     LISTA.write_text(texto, encoding="utf-8")

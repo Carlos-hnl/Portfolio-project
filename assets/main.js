@@ -18,7 +18,8 @@ function esc(texto = "") {
 const ESTA_PAGINA = document.body.dataset.pagina;
 
 function caminhoImagem(id, tamanho = 800) {
-  return `img/obras/${id}-${tamanho}.webp`;
+  const versao = typeof IMAGENS !== "undefined" && IMAGENS[id] && IMAGENS[id][2];
+  return `img/obras/${id}-${tamanho}.webp${versao ? `?v=${versao}` : ""}`;
 }
 
 function medidas(id) {
